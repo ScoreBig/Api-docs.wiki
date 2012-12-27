@@ -129,3 +129,107 @@ For POST, PUT and DELETE API calls, a status JSON response message will be retur
      "count": 1
 }
 ```
+
+#Response Codes
+
+As with all RESTful interfaces, the ScoreBig API uses standard HTTP status codes to indicate success or failure of API calls. Determining the HTTP status code of the returned response is dependent on your toolkit/programming language so consult its documentation for implementation details.
+
+<table>
+    <thead>
+    <tr>
+        <th>
+            <div>HTTP Code</div>
+        </th>
+        <th >
+            <div>Message</div>
+        </th>
+        <th>
+            <div>Meaning</div>
+        </th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td>200</td>
+        <td>OK</td>
+        <td>Success</td>
+    </tr>
+    <tr>
+        <td>201</td>
+        <td>Created</td>
+        <td>A new resource was successfully created.</td>
+    </tr>
+    <tr>
+        <td>400</td>
+        <td>Bad Request</td>
+        <td>Your request contains an error, such as passing a string for a parameter that
+            expects an integer.</td>
+    </tr>
+    <tr>
+        <td>401</td>
+        <td>Unauthorized</td>
+        <td>Your request contained an incorrect <code>api_key and/or other authentication
+            parameters</code>.</td>
+    </tr>
+    <tr>
+        <td>403</td>
+        <td>Forbidden</td>
+        <td>The rate limits for your account have been exceeded, the data you're trying to
+            access is private, or the method you're using is not allowed for that particular resource.</td>
+    </tr>
+    <tr>
+        <td>404</td>
+        <td>Not Found</td>
+        <td>The requested resource could not be found or does not correspond to any known
+            operation.</td>
+    </tr>
+    <tr>
+        <td>500</td>
+        <td>Server Error</td>
+        <td>An unexpected error has occurred on our end.</td>
+    </tr>
+    <tr>
+        <td>503</td>
+        <td>Service Unavailable</td>
+        <td>The ScoreBig API is down for scheduled maintenance; please try again later (this
+            should hardly ever happen though!)</td>
+    </tr>
+    </tbody>
+</table>
+
+All responses return a JSON-formatted result body, even for errors. For status codes other than 200 and 201, an error object is returned in the response body, with exact details on the cause of the error. For example:
+
+```javascript
+{
+    "http_status_code":401,
+    "errors": { message: [ "invalid_city_code", "invalid_date_range" ] }
+}
+```
+
+> What's the difference between a 404 Not Found and a 200 OK with empty results? If you're searching for a specific record, say event BA5965A4-EAF4-44CC-B3A8-011ED7220E73, and it doesn't exist, 404 Not Found is returned. The record wasn't found in our system because it no longer exists (or maybe never even existed). However, if you're searching for a set of events and no listings match your search, 200 OK is returned, but with an empty array in the results field. There's nothing wrong with your request, but there were no matching records found so an empty result is returned.
+> 
+> While this may seem a bit weird, it makes practical sense: if you use a search engine to find something and no matching results were found, it doesn't return an error page. But if you're trying to access a URL that doesn't exist, a standard 404 error page would be returned. It's likely that your application should behave similarly.
+
+#Error Codes
+
+If an error response is returned, the message field will contains an array of error codes. Each error code meant to be human-readable but can be treated as a constant and used in your application to respond to the error accordingly.  We will explain each call-specific error code later but here are the system wide error codes:
+
+<table>
+    <thead>
+    <tr>
+        <th>
+            <div>Error Code</div>
+        </th>
+        <th>
+            <div>Meaning</div>
+        </th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td>invalid_api_key</td>
+        <td>The API key used is invalid. Please email developer@scorebig.com for assistance.
+        </td>
+    </tr>
+    </tbody>
+</table>
