@@ -291,7 +291,7 @@ _Example Response:_
     <tr>
         <td>Example:</td>
         <td>
-            <code>GET <a href="http://developer.api.scorebig.com/1/events/e595287b-0101-4e4c-b47e-db5f5b15eb29</a></code>
+            <code>GET http://developer.api.scorebig.com/1/events/e595287b-0101-4e4c-b47e-db5f5b15eb29</code>
         </td>
     </tr>
     </tbody>
