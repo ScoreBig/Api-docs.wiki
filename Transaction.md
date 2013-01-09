@@ -1,3 +1,5 @@
+The transaction API provides two methods for synchronizing transactional information between your system and ScoreBig's. One is to do it synchronously as the order is happening. This requires a publicly available REST API on your end that conforms to our request/response format. The other option is to use our asynchronous trnasaction API, polling it periodically to find open orders.
+
 #Synchronous Order System
 
 When a user completed a transaction, we will POST to a url of your choice (Order URL) with
