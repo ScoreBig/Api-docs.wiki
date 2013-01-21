@@ -40,7 +40,7 @@ The response will be a list results, one for each ticketblock, that details what
 
 ```javascript
 {
-    results: [...]
+    results: [...]  // TODO: provide sample result
 }
 ```
 
