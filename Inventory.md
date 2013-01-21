@@ -37,6 +37,13 @@ In order for ticketblocks to go on sale on our site a significant amount of even
 
 The response will be a list results, one for each ticketblock, that details what happened to each block.
 
+
+```javascript
+{
+    results: [...]
+}
+```
+
 ##DeleteInventory
 
 ###Request Format
