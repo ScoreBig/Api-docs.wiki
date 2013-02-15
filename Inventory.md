@@ -1,6 +1,6 @@
 ##Get Inventory (single ticket)
 
-This function returns the ticket details for a ticket with the given ticket_id.
+This function returns a Ticket object for the given ticket_id.
 
 ###URI
 
@@ -34,9 +34,9 @@ This function returns the ticket details for a ticket with the given ticket_id.
 
 ###Sample Request
 
-`http://api.scorebig.com/1/tickets/12345`
+`http://api.scorebig.com/1/tickets/12345?api_key=abcde`
 
-`http://api.scorebig.com/1/tickets?ticket_id=12345`
+`http://api.scorebig.com/1/tickets?api_key=abcde&ticket_id=12345`
 
 ###Sample Response
 
@@ -53,7 +53,7 @@ This function returns a listing of Tickets for a given Event.
 
 ###URI
 
-`http://api.scorebig.com/1/tickets?event_id={:event_id}`
+`http://api.scorebig.com/1/tickets?api_key=abcde&event_id={:event_id}`
 
 ###Method
 
