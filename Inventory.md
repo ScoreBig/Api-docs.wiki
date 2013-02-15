@@ -1,3 +1,104 @@
+##Get Inventory (single ticket)
+
+This function returns the ticket details for a ticket with the given ticket_id.
+
+###URI
+
+`http://api.scorebig.com/{:version}/tickets/{:ticket_id}`
+
+`http://api.scorebig.com/{:version}/tickets?ticket_id={:ticket_id}`
+
+###Method
+
+`GET`
+
+###Parameters
+
+<table>
+<tr>
+  <th>Parameter</th>
+  <th>Required</th>
+  <th>Description</th>
+</tr>
+<tr>
+  <td>api_key</td>
+  <td>Required</td>
+  <td></td>
+</tr>
+<tr>
+  <td>ticket_id</td>
+  <td>Required (if event_id is not provided)</td>
+  <td>your unique ID for this ticket</td>
+</tr>
+</table>
+
+###Sample Request
+
+`http://api.scorebig.com/1/tickets/12345`
+
+`http://api.scorebig.com/1/tickets?ticket_id=12345`
+
+###Sample Response
+
+```javascript
+{
+   ticket_id: "12345",
+   ...
+}
+```
+
+##Get Inventory (for an Event)
+
+This function returns a listing of Tickets for a given Event.
+
+###URI
+
+`http://api.scorebig.com/1/tickets?event_id={:event_id}`
+
+###Method
+
+`GET`
+
+###Parameters
+
+<table>
+<tr>
+  <th>Parameter</th>
+  <th>Required</th>
+  <th>Description</th>
+</tr>
+<tr>
+  <td>api_key</td>
+  <td>Required</td>
+  <td></td>
+</tr>
+<tr>
+  <td>event_id</td>
+  <td>Required</td>
+  <td>the ScoreBig ID for an event</td>
+</tr>
+</table>
+
+###Sample Request
+
+`http://api.scorebig.com/1/tickets/12345`
+`http://api.scorebig.com/1/tickets?ticket_id=12345`
+
+###Sample Response
+
+```javascript
+{
+    tickets: [
+        {
+            ticket_id: "12345",
+        },
+        {
+            ticket_id: "67890",
+        }
+    ]
+}
+```
+
 ##Insert/Update Inventory
 
 This function takes in a listing of your ticketblocks and imports them into our system. If event ids are provided, it will quickly find the appropriate events and save to blocks to them. Otherwise, the system will attempt to heuristically match ticketblocks to their corresponding event in our system. This is not a differencing system, so new blocks will be added and existing blocks will be updated. If you delete a block on your side, please make sure to call the DeleteInventory function to remove it from our system so we don't sell it. Merely excluding it from a future import will not remove it from our system.
@@ -6,7 +107,7 @@ In order for ticketblocks to go on sale on our site a significant amount of even
 
 ###URI
 
-`http://api.scorebig.com/1/events`
+`http://api.scorebig.com/1/tickets`
 
 ###Method
 
