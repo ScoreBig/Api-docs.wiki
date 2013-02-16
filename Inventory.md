@@ -1,90 +1,83 @@
-##Get Inventory (single ticket)
+##Object: TicketBlock
 
-This function returns a Ticket object for the given ticket_id.
+|Field|Type|Description|
+|---|---|---|
+|ticket_id|string|your unique ID for this ticket|
+|event_id|string|ScoreBig event ID|
+|section|string||
+|row|string||
+|quantity|string||
+|start_seat|string||
+|end_seat|string||
+|odd_even|bool|indicates odd/even seating (e.g. "1,3,5" or "2,4,6")|
+|electronic|bool|indicates whether or not eTickets are available for this TicketBlock|
+|splits|string|indicates valid splits for this TicketBlock (up to 8)|
+|price|decimal||
+|notes|string||
+|in_hand_date|date|indicates when tickets will be available for delivery|
+|expiration_datetime|string|indicates when tickets will be taken off ScoreBig|
+
+***
+
+##Resource: Get Inventory
+
+This function returns a TicketBlock object for a specific ticket_id.
 
 ###URI
 
-`http://api.scorebig.com/{:version}/tickets/{:ticket_id}`
-
-`http://api.scorebig.com/{:version}/tickets?ticket_id={:ticket_id}`
-
-###Method
-
-`GET`
+|Method|URI|Description|
+|---|:---|---|
+|GET|/{:version}/tickets/{:ticket_id}|returns TicketBlock identified by ticket_id|
+|GET|/{:version}/tickets?ticket_id={:ticket_id}|returns TicketBlock identified by ticket_id|
+|GET|/{:version}/tickets?event_={:event_id}|returns listing of TicketBlocks for specific Event|
 
 ###Parameters
 
-<table>
-<tr>
-  <th>Parameter</th>
-  <th>Required</th>
-  <th>Description</th>
-</tr>
-<tr>
-  <td>api_key</td>
-  <td>Required</td>
-  <td></td>
-</tr>
-<tr>
-  <td>ticket_id</td>
-  <td>Required (if event_id is not provided)</td>
-  <td>your unique ID for this ticket</td>
-</tr>
-</table>
+|Parameter|Required|Description|
+|---|---|---|
+|api_key|required||
+|ticket_id|required (if event_id is not provided)|your unique ID for this ticket|
+|event_id|required (if ticket_id is not provided)|the ScoreBig ID for an event|
 
-###Sample Request
+###Sample Request (single TicketBlock)
 
 `http://api.scorebig.com/1/tickets/12345?api_key=abcde`
 
 `http://api.scorebig.com/1/tickets?api_key=abcde&ticket_id=12345`
 
-###Sample Response
+###Sample Response (single TicketBlock)
 
 ```javascript
 {
-   ticket_id: "12345",
-   ...
+    "type": "TicketBlock",
+    "count": 1,
+    "results": [
+        {
+            "ticket_id": "777",
+            "event_id": "00000000-0000-0000-0000-000000000001",
+            "section": "MEZ",
+            "row": "A",
+            "quantity": 4,
+            "start_seat": "20",
+            "end_seat": "23",
+            "odd_even": false,
+            "is_ga": false,
+            "electronic": false,
+            "splits": "1,2,3,4",
+            "price": 21,
+            "notes": null,
+            "in_hand_date": null,
+            "expiration_datetime": "1/1/2020 12:00:00 AM"
+        }
+    ]
 }
 ```
 
-##Get Inventory (for an Event)
+###Sample Request (all TicketBlocks for an Event)
 
-This function returns a listing of Tickets for a given Event.
+`http://api.scorebig.com/1/tickets?api_key=abcde&event_id=2234533`
 
-###URI
-
-`http://api.scorebig.com/1/tickets?api_key=abcde&event_id={:event_id}`
-
-###Method
-
-`GET`
-
-###Parameters
-
-<table>
-<tr>
-  <th>Parameter</th>
-  <th>Required</th>
-  <th>Description</th>
-</tr>
-<tr>
-  <td>api_key</td>
-  <td>Required</td>
-  <td></td>
-</tr>
-<tr>
-  <td>event_id</td>
-  <td>Required</td>
-  <td>the ScoreBig ID for an event</td>
-</tr>
-</table>
-
-###Sample Request
-
-`http://api.scorebig.com/1/tickets/12345`
-`http://api.scorebig.com/1/tickets?ticket_id=12345`
-
-###Sample Response
+###Sample Response (all TicketBlocks for an Event)
 
 ```javascript
 {
@@ -99,7 +92,9 @@ This function returns a listing of Tickets for a given Event.
 }
 ```
 
-##Insert/Update Inventory
+***
+
+##Resource: Insert/Update Inventory
 
 This function takes in a listing of your ticketblocks and imports them into our system. If event ids are provided, it will quickly find the appropriate events and save to blocks to them. Otherwise, the system will attempt to heuristically match ticketblocks to their corresponding event in our system. This is not a differencing system, so new blocks will be added and existing blocks will be updated. If you delete a block on your side, please make sure to call the DeleteInventory function to remove it from our system so we don't sell it. Merely excluding it from a future import will not remove it from our system.
 
@@ -107,36 +102,35 @@ In order for ticketblocks to go on sale on our site a significant amount of even
 
 ###URI
 
-`http://api.scorebig.com/1/tickets`
-
-###Method
-
-`POST`
+|Method|URI|Description|
+|---|:---|---|
+|PUT|/{:version}/tickets/{:ticket_id}|inserts or updates a TicketBlock identified by ticket_id|
+|POST|/{:version}/tickets|bulk inserts or updates multiple TicketBlocks|
 
 ###Request Format
 
 ```javascript
 {
     tickets: [
-    {
-        ticket_id: String, //Your ticketblock id
-        event_id: String, //Optional. If you have an id for this event, pass this in for improved performance
-        event_date_time: String, //Local event date time, in the format of MM-dd-yyyy hh:mm zz
-        venue: String, //Venue name. Please use current name of the venue        
-        venue_address: String, //Optional. Can improve event matching if provided
-        venue_city: String, //Optional. Can improve event matching if provided
-        venue_state: String, //Optional. Can improve event matching if provided
-        section: String,
-        row: String,
-        quantity: Number,
-        start_seat: String,
-        end_seat: String,
-        odd_even: Boolean, //Specifies if seats are odd/even (e.g. 1,3,5 or 2,4,6)
-        splits: String, //Comma-separated list of valid splits, i.e. 2,3,4,6,8. Max split is 8.
-        price: Number, //Your price for the ticket
-        electronic: Boolean, //Whether or not e-tickets are available
-        in_hand_date: String, //Optional, the date the listing can be shipped
-        notes: String //Any notes or comments associated with this ticket
+        {
+            ticket_id: String, //Your ticketblock id
+            event_id: String, //Optional. If you have an id for this event, pass this in for improved performance
+            event_date_time: String, //Local event date time, in the format of MM-dd-yyyy hh:mm zz
+            venue: String, //Venue name. Please use current name of the venue        
+            venue_address: String, //Optional. Can improve event matching if provided
+            venue_city: String, //Optional. Can improve event matching if provided
+            venue_state: String, //Optional. Can improve event matching if provided
+            section: String,
+            row: String,
+            quantity: Number,
+            start_seat: String,
+            end_seat: String,
+            odd_even: Boolean, //Specifies if seats are odd/even (e.g. 1,3,5 or 2,4,6)
+            splits: String, //Comma-separated list of valid splits, i.e. 2,3,4,6,8. Max split is 8.
+            price: Number, //Your price for the ticket
+            electronic: Boolean, //Whether or not e-tickets are available
+            in_hand_date: String, //Optional, the date the listing can be shipped
+            notes: String //Any notes or comments associated with this ticket
         }
     ]
 }
@@ -153,15 +147,20 @@ The response will be a list results, one for each ticketblock, that details what
 }
 ```
 
-##DeleteInventory
-
-###Request Format
+##Resource: Delete Inventory
 
 This function will take a list of ticketblock ids and remove them from our system immediately.
 
+|Method|URI|Description|
+|---|:---|---|
+|DELETE|/{:version}/tickets/{:ticket_id}|deletes TicketBlock identified by ticket_id|
+|POST|/{:version}/tickets/delete|deletes all TicketBlocks identified by list of ticket_id|
+
+###Request Format
+
 ```javascript
 {
-    ticketBlockIds: [
+    ticket_id: [
         id: String
     ] //Array of String containing your ticket block ids your wish to delete
 }
@@ -175,7 +174,7 @@ The response will be a list of results, one for each ticketblock, that details w
 {
     results: [
         {
-            ticketBlockId: String, //Your ticketblock id
+            ticket_id: String, //Your ticketblock id
             result: String //Success, NotFound
         }
     ]
