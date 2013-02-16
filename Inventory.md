@@ -39,13 +39,16 @@ This function returns a TicketBlock object for a specific ticket_id.
 |ticket_id|required (if event_id is not provided)|your unique ID for this ticket|
 |event_id|required (if ticket_id is not provided)|the ScoreBig ID for an event|
 
-###Sample Request (single TicketBlock)
+###Example #1 (single TicketBlock)
+
+####_Request_
 
 `http://api.scorebig.com/1/tickets/12345?api_key=abcde`
 
 `http://api.scorebig.com/1/tickets?api_key=abcde&ticket_id=12345`
 
-###Sample Response (single TicketBlock)
+
+####_Response_
 
 ```javascript
 {
@@ -73,20 +76,69 @@ This function returns a TicketBlock object for a specific ticket_id.
 }
 ```
 
-###Sample Request (all TicketBlocks for an Event)
+###Example #2 (all TicketBlocks for an Event)
+
+####_Request_
 
 `http://api.scorebig.com/1/tickets?api_key=abcde&event_id=2234533`
 
-###Sample Response (all TicketBlocks for an Event)
+####_Response_
 
 ```javascript
 {
-    tickets: [
+    "type": "TicketBlock",
+    "count": 3,
+    "results": [
         {
-            ticket_id: "12345",
+            "ticket_id": "777",
+            "event_id": "00000000-0000-0000-0000-000000000001",
+            "section": "MEZ",
+            "row": "A",
+            "quantity": 4,
+            "start_seat": "20",
+            "end_seat": "23",
+            "odd_even": false,
+            "is_ga": false,
+            "electronic": false,
+            "splits": "1,2,3,4",
+            "price": 21,
+            "notes": null,
+            "in_hand_date": null,
+            "expiration_datetime": "1/1/2020 12:00:00 AM"
         },
         {
-            ticket_id: "67890",
+            "ticket_id": "888",
+            "event_id": "00000000-0000-0000-0000-000000000001",
+            "section": "MEZ",
+            "row": "B",
+            "quantity": 6,
+            "start_seat": "20",
+            "end_seat": "25",
+            "odd_even": false,
+            "is_ga": false,
+            "electronic": false,
+            "splits": "1,2,3,4,5,6",
+            "price": 21,
+            "notes": null,
+            "in_hand_date": null,
+            "expiration_datetime": "1/1/2020 12:00:00 AM"
+        },
+        {
+            "ticket_id": "999",
+            "event_id": "00000000-0000-0000-0000-000000000001",
+            "section": "MEZ",
+            "row": "C",
+            "quantity": 8,
+            "start_seat": "20",
+            "end_seat": "27",
+            "odd_even": false,
+            "is_ga": false,
+            "electronic": false,
+            "splits": "1,2,3,4,5,6,7,8",
+            "price": 21,
+            "notes": null,
+            "in_hand_date": null,
+            "expiration_datetime": "1/1/2020 12:00:00 AM"
         }
     ]
 }
