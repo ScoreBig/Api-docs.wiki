@@ -9,160 +9,26 @@ the ScoreBig API Introduction documentation.
 
 ##Event
 
-<table>
-    <thead>
-    <tr>
-        <th>
-            Property Name
-        </th>
-        <th>
-            Type
-        </th>
-        <th>
-            Description
-        </th>
-        <th>
-            Value Contraints
-        </th>
-        <th>
-            Nullable
-        </th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-        <td>id</td>
-        <td>GUID</td>
-        <td>ScoreBig's unique identifier for the event.</td>
-        <td>&nbsp;</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>url</td>
-        <td>string</td>
-        <td>Your affiliate deep-link URL to the ScoreBig offer page for this event.</td>
-        <td>&nbsp;</td>
-        <td>Yes</td>
-    </tr>
-    <tr>
-        <td>name</td>
-        <td>string</td>
-        <td>Event name.</td>
-        <td>&nbsp;</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>local_date_time</td>
-        <td>datetime</td>
-        <td>The date and time of the event in the local timezone of the venue for the event.
-        </td>
-        <td>string in the format&nbsp;<code>M/d/YYYY H:MM:SS AM/PM</code></td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>local_date_time_type</td>
-        <td>int</td>
-        <td>Determines the level of certainty for the LocalDateTime.</td>
-        <td>1 = Known date time, 2 = Known date but time is TBD, 3 = Both time and date are
-            TBD</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>time_zone</td>
-        <td>string</td>
-        <td>The timezone name for the event.</td>
-        <td>&nbsp;</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>venue_id</td>
-        <td>GUID</td>
-        <td>Id of the venue for this event.</td>
-        <td>&nbsp;</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>venue</td>
-        <td>string</td>
-        <td>Name of the venue for this event.</td>
-        <td>&nbsp;</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>deal_rating</td>
-        <td>int</td>
-        <td>Determines the level of savings for this event.</td>
-        <td>0 = Event is out of stock, 1 = Big savings, 2 = Bigger savings, 3 = Biggest
-            savings</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>deal_rating_percentage</td>
-        <td>int</td>
-        <td>The overall percentage savings for this event.</td>
-        <td>Returned values are 10, 25, or 50 percent for Big, Bigger, and Biggest savings
-            respectively</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>performer_Id</td>
-        <td>GUID</td>
-        <td>The id of the primary performer for this event.</td>
-        <td>&nbsp;</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>performer</td>
-        <td>string</td>
-        <td>The name of the primary performer for this event.</td>
-        <td>&nbsp;</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>categories</td>
-        <td>array of Category objects</td>
-        <td>The list of categories for this event. Categories have an Id and Name property.
-        </td>
-        <td>&nbsp;</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>is_on_sale</td>
-        <td>bool</td>
-        <td>Determines whether the event is on sale at ScoreBig.</td>
-        <td>&nbsp;</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>is_cancelled</td>
-        <td>bool</td>
-        <td>Determines whether the event has been cancelled.</td>
-        <td>&nbsp;</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>is_out_of_stock</td>
-        <td>bool</td>
-        <td>Determines if there are no more tickets available for this event.</td>
-        <td>&nbsp;</td>
-        <td>No</td>
-    </tr>
-    <tr>
-        <td>rescheduled_from_event_id</td>
-        <td>GUID</td>
-        <td>The id of the cancelled event that resulted in this event.</td>
-        <td>&nbsp;</td>
-        <td>Yes</td>
-    </tr>
-    <tr>
-        <td>rescheduled_to_event_id</td>
-        <td>GUID</td>
-        <td>If this event is cancelled, this is the id for the rescheduled event.</td>
-        <td>&nbsp;</td>
-        <td>Yes</td>
-    </tr>
-    </tbody>
-</table>
+|Property Name|Type|Description|Value Constraints|Nullable|
+|---|---|---|---|---|
+|id|guid|ScoreBig's unique identifier for the event||no|
+|url|string|Your affiliate deep-link URL to the ScoreBig offer page for this event.||yes|
+|name|string|Event name||No|
+|local_date_time|datetime|The date and time of the event in the local timezone of the venue for the event.|string in the format `M/d/YYYY H:MM:SS AM/PM`|No|
+|local_date_time_type|int|Determines the level of certainty for the LocalDateTime.|1 = Known date time, 2 = Known date but time is TBD, 3 = Both time and date are TBD|No|
+|time_zone|string|The timezone name for the event.||no|
+|venue_id|guid|Id of the venue for this event.||no|
+|venue|string|Name of the venue for this event.||no|
+|deal_rating|int|Determines the level of savings for this event.|0 = Event is out of stock, 1 = Big savings, 2 = Bigger savings, 3 = Biggest savings|no|
+|deal_rating_percentage|int|The overall percentage savings for this event.|Returned values are 10, 25, or 50 percent for Big, Bigger, and Biggest savings respectively|no|
+|performer_Id|guid|The id of the primary performer for this event.||no|
+|performer|string|The name of the primary performer for this event.||no|
+|categories|array of Category objects|The list of categories for this event. Categories have an Id and Name property.||no|
+|is_on_sale|bool|Determines whether the event is on sale at ScoreBig.||no|
+|is_cancelled|bool|Determines whether the event has been cancelled.||no|
+|is_out_of_stock|bool|Determines if there are no more tickets available for this event.||no|
+rescheduled_from_event_id|guid|The id of the cancelled event that resulted in this event.||yes|
+|rescheduled_to_event_id|guid|If this event is cancelled, this is the id for the rescheduled event.||yes|
 
 #Resources
 
@@ -170,30 +36,10 @@ the ScoreBig API Introduction documentation.
 
 Events are the atomic building blocks of ScoreBig.  Events can be searched and filtered.
 
-<table>
-    <thead>
-    <tr>
-        <th>
-            <div>Resources</div>
-        </th>
-        <th>
-            <div>Description</div>
-        </th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-        <td>GET events</td>
-        <td>Returns available events. Includes the ability to search by keywords and filter by a
-            variety of fields.
-        </td>
-    </tr>
-    <tr>
-        <td>GET events/{:event_id}</td>
-        <td>Returns one specific event.</td>
-    </tr>
-    </tbody>
-</table>
+|Method|URI|Description|
+|---|---|---|
+|GET|/events|Returns available events. Includes the ability to search by keywords and filter by a variety of fields.|
+|GET|/events/{:event_id}|Returns one specific event.|
 
 ###GET events
 
