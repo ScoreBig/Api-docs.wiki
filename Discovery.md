@@ -43,32 +43,13 @@ Events are the atomic building blocks of ScoreBig.  Events can be searched and f
 
 ###GET events
 
-<table>
-    <tbody>
-    <tr>
-        <td>Description:</td>
-        <td>Returns a list of upcoming events on sale on ScoreBig.com</td>
-    </tr>
-    <tr>
-        <td>Resource:</td>
-        <td>Events</td>
-    </tr>
-    <tr>
-        <td>Method:</td>
-        <td><code>GET</code></td>
-    </tr>
-    <tr>
-        <td>Resource Path:</td>
-        <td><code>/events</code></td>
-    </tr>
-    <tr>
-        <td>Example:</td>
-        <td>To get all available events (could take up to 20 seconds to return):
-            <code>GET <a href="http://developer.api.scorebig.com/1/events">http://developer.api.scorebig.com/1/events</a></code>
-        </td>
-    </tr>
-    </tbody>
-</table>
+|---|---|
+|Description:|Returns a list of upcoming events on sale on ScoreBig.com|
+|Resource:|Events|
+|Method:|`GET`|
+|Resource Path:|`/events`|
+|Example:|To get all available events (could take up to 20 seconds to return):
+            `http://developer.api.scorebig.com/1/events`|
 
 _Returned Objects: Event_
 
