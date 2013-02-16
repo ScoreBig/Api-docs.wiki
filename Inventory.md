@@ -17,8 +17,6 @@
 |in_hand_date|date|indicates when tickets will be available for delivery|
 |expiration_datetime|string|indicates when tickets will be taken off ScoreBig|
 
-***
-
 ##Resource: Get Inventory
 
 This function returns a TicketBlock object for a specific ticket_id.
@@ -143,8 +141,6 @@ This function returns a TicketBlock object for a specific ticket_id.
     ]
 }
 ```
-
-***
 
 ##Resource: Insert/Update Inventory
 
