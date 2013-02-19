@@ -191,19 +191,22 @@ The response will be a list results, one for each TicketBlock, that details what
 
 ```javascript
 {
-	"type" : "TicketResult",
-	"count" : 3,
-	"results" : [{
-			"ticket_id" : "777",
-			"result" : "Success"
-		}, {
-			"ticket_id" : "666",
-			"result" : "Success"
-		}, {
-			"ticket_id" : "555",
-			"result" : "More than one event was detected.  Try using an explicit Event ID in your request."
-		}
-	]
+    "type" : "TicketResult",
+    "count" : 3,
+    "results" : [
+        {
+            "ticket_id" : "777",
+            "result" : "Success"
+        }, 
+        {
+            "ticket_id" : "666",
+            "result" : "Success"
+        }, 
+        {
+            "ticket_id" : "555",
+            "result" : "More than one event was detected.  Try using an explicit Event ID in your request."
+        }
+    ]
 }
 ```
 
