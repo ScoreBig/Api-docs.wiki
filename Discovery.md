@@ -41,15 +41,15 @@ Events are the atomic building blocks of ScoreBig.  Events can be searched and f
 |GET|/events|Returns available events. Includes the ability to search by keywords and filter by a variety of fields.|
 |GET|/events/{:event_id}|Returns one specific event.|
 
-###GET events
+###GET /events
 
+|||
 |---|---|
 |Description:|Returns a list of upcoming events on sale on ScoreBig.com|
 |Resource:|Events|
 |Method:|`GET`|
 |Resource Path:|`/events`|
-|Example:|To get all available events (could take up to 20 seconds to return):
-            `http://developer.api.scorebig.com/1/events`|
+|Example:|`http://developer.api.scorebig.com/1/events` To get all available events (could take up to 20 seconds to return)|
 
 _Returned Objects: Event_
 
@@ -95,34 +95,15 @@ _Example Response:_
 }
 ```
 
-###GET events/{:event_id}
+###GET /events/{:event_id}
 
-<table>
-    <tbody>
-    <tr>
-        <td>Description:</td>
-        <td>Returns the details of a single event.</td>
-    </tr>
-    <tr>
-        <td>Resource:</td>
-        <td>Events</td>
-    </tr>
-    <tr>
-        <td>Method:</td>
-        <td><code>GET</code></td>
-    </tr>
-    <tr>
-        <td>Resource Path:</td>
-        <td><code>/events/{:event_id} where :event_id is the ScoreBig GUID of the event to retrieve</code></td>
-    </tr>
-    <tr>
-        <td>Example:</td>
-        <td>
-            <code>GET http://developer.api.scorebig.com/1/events/e595287b-0101-4e4c-b47e-db5f5b15eb29</code>
-        </td>
-    </tr>
-    </tbody>
-</table>
+|||
+|---|---|
+|Description:|Returns the details of a single event.|
+|Resource:|Events|
+|Method:|`GET`|
+|Resource Path:|`/events/{:event_id} where :event_id is the ScoreBig GUID of the event to retrieve`|
+|Example:|`GET http://developer.api.scorebig.com/1/events/e595287b-0101-4e4c-b47e-db5f5b15eb29`|
 
 _Returned Object: Event_
 
