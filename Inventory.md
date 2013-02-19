@@ -31,22 +31,23 @@ This function returns a TicketBlock object for a specific ticket_id.
 
 ###Parameters
 
-|Parameter|Required|Description|
+|Parameter|Occurrence|Description|
 |---|---|---|
 |api_key|required||
-|ticket_id|required (if event_id is not provided)|your unique ID for this ticket|
-|event_id|required (if ticket_id is not provided)|the ScoreBig ID for an event|
+|ticket_id|conditional|your unique ID for this ticket. **required** if event_id is not provided.|
+|event_id|conditional|the ScoreBig ID for an event. **required** if ticket_id is not provided.|
 
 ###Example #1 (single TicketBlock)
 
-####_Request_
+#####_Sample Request_
 
 `http://api.scorebig.com/1/tickets/12345?api_key=abcde`
 
 `http://api.scorebig.com/1/tickets?api_key=abcde&ticket_id=12345`
 
+_note: both URLs represent the same resource: a Ticket with ID '12345'_
 
-####_Response_
+#####_Sample Response_
 
 ```javascript
 {
@@ -76,11 +77,11 @@ This function returns a TicketBlock object for a specific ticket_id.
 
 ###Example #2 (all TicketBlocks for an Event)
 
-####_Request_
+#####_Sample Request_
 
 `http://api.scorebig.com/1/tickets?api_key=abcde&event_id=2234533`
 
-####_Response_
+#####_Sample Response_
 
 ```javascript
 {
