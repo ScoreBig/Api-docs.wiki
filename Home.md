@@ -91,13 +91,13 @@ RESTful APIs use standard HTTP methods for actions that can be applied to a reso
     </tr>
     <tr>
       <td>PUT</td>
-      <td>Updates a resource</td>
-      <td>Returns HTTP 200 on success</td>
+      <td>Inserts or Updates a resource</td>
+      <td>HTTP 200 on success</td>
     </tr>
     <tr>
       <td>DELETE</td>
       <td>Deletes a resource</td>
-      <td>Returns HTTP 200 on success</td>
+      <td>HTTP 200 on success</td>
     </tr>
   </tbody>
 </table>
