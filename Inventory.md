@@ -191,7 +191,19 @@ The response will be a list results, one for each ticketblock, that details what
 
 ```javascript
 {
-    results: [...]  // TODO: provide sample result
+    "type" : "UpdateTicketResult",
+    "count" : 1,
+    "results" : [{
+            "tickets_to_update" : 1,
+            "tickets_to_insert" : 0,
+            "errors" : [{
+                    "ticket_id" : "666",
+                    "code" : "event_error",
+                    "message" : "More than one event was detected.  Try using an explicit Event ID in your request."
+                }
+            ]
+        }
+    ]
 }
 ```
 
