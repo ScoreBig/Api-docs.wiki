@@ -195,10 +195,9 @@ The response will be a list results, one for each ticketblock, that details what
     "count" : 1,
     "results" : [{
             "tickets_to_update" : 1,
-            "tickets_to_insert" : 0,
+            "tickets_to_insert" : 1,
             "errors" : [{
-                    "ticket_id" : "666",
-                    "code" : "event_error",
+                    "ticket_id" : "555",
                     "message" : "More than one event was detected.  Try using an explicit Event ID in your request."
                 }
             ]
