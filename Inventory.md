@@ -193,16 +193,17 @@ The response will be a list results, one for each ticketblock, that details what
 {
     "type" : "UpdateTicketResult",
     "count" : 1,
-    "results" : [{
-            "tickets_to_update" : 1,
-            "tickets_to_insert" : 1,
-            "errors" : [{
-                    "ticket_id" : "555",
-                    "message" : "More than one event was detected.  Try using an explicit Event ID in your request."
-                }
-            ]
-        }
-    ]
+    "results" : [[{
+                "ticket_id" : "777",
+                "result" : "Success"
+            }, {
+                "ticket_id" : "666",
+                "result" : "Success"
+            }, {
+                "ticket_id" : "555",
+                "result" : "More than one event was detected.  Try using an explicit Event ID in your request."
+            }
+        ]]
 }
 ```
 
