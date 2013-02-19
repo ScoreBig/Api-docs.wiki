@@ -144,9 +144,9 @@ This function returns a TicketBlock object for a specific ticket_id.
 
 ##Resource: Insert/Update Inventory
 
-This function takes in a listing of your ticketblocks and imports them into our system. If event ids are provided, it will quickly find the appropriate events and save to blocks to them. Otherwise, the system will attempt to heuristically match ticketblocks to their corresponding event in our system. This is not a differencing system, so new blocks will be added and existing blocks will be updated. If you delete a block on your side, please make sure to call the DeleteInventory function to remove it from our system so we don't sell it. Merely excluding it from a future import will not remove it from our system.
+This function takes in a listing of your TicketBlocks and imports them into our system. If event ids are provided, it will quickly find the appropriate events and save to blocks to them. Otherwise, the system will attempt to heuristically match TicketBlocks to their corresponding event in our system. This is not a differencing system, so new blocks will be added and existing blocks will be updated. If you delete a block on your side, please make sure to call the DeleteInventory function to remove it from our system so we don't sell it. Merely excluding it from a future import will not remove it from our system.
 
-In order for ticketblocks to go on sale on our site a significant amount of event and seatmap data must be entered into our system in advance by our data team. If that has not been done for a given event, any ticketblocks you import for it will be saved, but will not be attached to an event. This will be indicated in the response to you.
+In order for TicketBlocks to go on sale on our site a significant amount of event and SeatMap data must be entered into our system in advance by our data team. If that has not been done for a given event, any TicketBlocks you import for it will be saved, but will not be attached to an event. This will be indicated in the response to you.
 
 ###URI
 
@@ -186,24 +186,24 @@ In order for ticketblocks to go on sale on our site a significant amount of even
 
 ###Response Format
 
-The response will be a list results, one for each ticketblock, that details what happened to each block.
+The response will be a list results, one for each TicketBlock, that details what happened to each block.
 
 
 ```javascript
 {
-    "type" : "UpdateTicketResult",
-    "count" : 1,
-    "results" : [[{
-                "ticket_id" : "777",
-                "result" : "Success"
-            }, {
-                "ticket_id" : "666",
-                "result" : "Success"
-            }, {
-                "ticket_id" : "555",
-                "result" : "More than one event was detected.  Try using an explicit Event ID in your request."
-            }
-        ]]
+	"type" : "TicketResult",
+	"count" : 3,
+	"results" : [{
+			"ticket_id" : "777",
+			"result" : "Success"
+		}, {
+			"ticket_id" : "666",
+			"result" : "Success"
+		}, {
+			"ticket_id" : "555",
+			"result" : "More than one event was detected.  Try using an explicit Event ID in your request."
+		}
+	]
 }
 ```
 
