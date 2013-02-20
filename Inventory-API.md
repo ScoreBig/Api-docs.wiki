@@ -39,17 +39,17 @@ This function returns a TicketBlock object for a specific ticket_id.
 |ticket_id|string|conditional|your unique ID for this ticket. **required** if event_id is not provided.|
 |event_id|guid|conditional|the ScoreBig ID for an event. **required** if ticket_id is not provided.|
 
-###Example #1 (single TicketBlock)
+###Example #1 - Single TicketBlock
 
-#####_Sample Request_
+#####_Request_
 
 `GET` `http://developer.api.scorebig.com/1/tickets/12345?api_key=abcde`
 
 `GET` `http://developer.api.scorebig.com/1/tickets?api_key=abcde&ticket_id=12345`
 
-_note: both URLs represent the same resource: a Ticket with ID '12345'_
+_**note:** both URLs represent the same resource: a Ticket with ID '12345'_
 
-#####_Sample Response_
+#####_Response_
 
 ```javascript
 {
@@ -77,13 +77,13 @@ _note: both URLs represent the same resource: a Ticket with ID '12345'_
 }
 ```
 
-###Example #2 (all TicketBlocks for an Event)
+###Example #2 - All TicketBlocks for an Event
 
-#####_Sample Request_
+#####_Request_
 
 `GET` `http://developer.api.scorebig.com/1/tickets?api_key=abcde&event_id=2234533`
 
-#####_Sample Response_
+#####_Response_
 
 ```javascript
 {
@@ -180,11 +180,13 @@ This method takes in a listing of your TicketBlocks and imports them into our sy
 |in_hand_date|string|optional|The date the listing can be shipped|
 |notes|string|optional|Any notes or comments associated with this ticket|
 
-###Example 1 - Insert Single TicketBlock
+###Example #1 - Insert Single TicketBlock
 
-####_Sample Request_
+####_Request_ 
 
 `PUT` `http://developer.api.scorebig.com/1/tickets/222`
+
+`Content-Type: application/json; charset=utf-8`
 
 ```javascript
 {
@@ -200,7 +202,7 @@ This method takes in a listing of your TicketBlocks and imports them into our sy
 }
 ```
 
-###_Sample Response_
+####_Response_
 
 ```javascript
 {
@@ -214,11 +216,13 @@ This method takes in a listing of your TicketBlocks and imports them into our sy
 }
 ```
 
-###Example 2 - Bulk Insert Multiple TicketBlocks
+###Example #2 - Bulk Insert Multiple TicketBlocks
 
-####_Sample Request_
+####_Request_
 
 `POST` `http://developer.api.scorebig.com/1/tickets`
+
+`Content-Type: application/json; charset=utf-8`
 
 ```javascript
 {
@@ -231,7 +235,7 @@ This method takes in a listing of your TicketBlocks and imports them into our sy
             "quantity": 4,
             "start_seat": "20",
             "end_seat": "23",
-            "is_ga": false,
+            "ga": false,
             "odd_even": false,
             "price": "21"
         },
@@ -243,7 +247,7 @@ This method takes in a listing of your TicketBlocks and imports them into our sy
             "quantity": 6,
             "start_seat": "20",
             "end_seat": "25",
-            "is_ga": false,
+            "ga": false,
             "odd_even": false,
             "price": "21"
         },
@@ -255,14 +259,14 @@ This method takes in a listing of your TicketBlocks and imports them into our sy
             "quantity": 8,
             "start_seat": "20",
             "end_seat": "27",
-            "is_ga": false,
+            "ga": false,
             "odd_even": false,
             "price": "21"
         }
     ]
 }
 ```
-####_Sample Response_
+####_Response_
 
 The response will be a list results, one for each TicketBlock, that details what happened to each block.
 
@@ -287,11 +291,12 @@ The response will be a list results, one for each TicketBlock, that details what
 }
 ```
 
-##Resource: Delete Inventory
+##Method: Delete Inventory
 
 This function will take a list of ticketblock ids and remove them from our system immediately.
 
 ###URI
+
 |HTTP Method|URI|Description|
 |---|:---|---|
 |DELETE|/{:version}/tickets/{:ticket_id}|deletes TicketBlock identified by ticket_id|
@@ -304,14 +309,15 @@ This function will take a list of ticketblock ids and remove them from our syste
 |api_key|guid|required||
 |ticket_id|string|required|list of ticket_ids to be deleted.|
 
+###Example #1 - Delete Single Ticket
 
-###Example 1 - Delete Single Ticket
-
-####_Sample Request_
+####_Request_
 
 `DELETE` `http://developer.api.scorebig.com/1/tickets/222`
 
-####_Sample Response_
+####_Response_
+
+The response will be a message indicating the results of the delete operation.
 
 ```javascript
 {
@@ -321,11 +327,13 @@ This function will take a list of ticketblock ids and remove them from our syste
 }
 ```
 
-###Example 2 - Bulk Delete Tickets
+###Example #2 - Bulk Delete Tickets
 
-####_Sample Request_
+####_Request_
 
 `POST` `http://developer.api.scorebig.com/1/tickets/delete`
+
+`Content-Type: application/json; charset=utf-8`
 
 ```javascript
 {
@@ -336,9 +344,9 @@ This function will take a list of ticketblock ids and remove them from our syste
 }
 ```
 
-####_Sample Response_
+####_Response_
 
-The response will be a list of results, one for each ticketblock, that details what happened while deletion. Common results will be success or not found.
+The response will be a message indicating the results of the delete operation.
 
 ```javascript
 {
