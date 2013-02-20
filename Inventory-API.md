@@ -67,9 +67,9 @@ TicketBlock object
 
 ######Sample Request
 
-`GET` `http://developer.api.scorebig.com/1/tickets/12345?api_key=abcde`
+`GET` `http://developer.api.scorebig.com/1/tickets/777?api_key=abcde`
 
-`GET` `http://developer.api.scorebig.com/1/tickets?api_key=abcde&ticket_id=12345`
+`GET` `http://developer.api.scorebig.com/1/tickets?api_key=abcde&ticket_id=777`
 
 ######Sample Response
 
@@ -90,7 +90,10 @@ TicketBlock object
             "ga": false,
             "electronic": false,
             "splits": "1,2,3,4",
+            "face_value": 30,
             "price": 21,
+            "rating": 4,
+            "rating_display": "FourStar",
             "notes": null,
             "in_hand_date": null,
             "expiration_datetime": "1/1/2020 12:00:00 AM"
@@ -148,7 +151,10 @@ Array of TicketBlock objects
             "ga": false,
             "electronic": false,
             "splits": "1,2,3,4",
+            "face_value": 30,
             "price": 21,
+            "rating": 4,
+            "rating_display": "FourStar",
             "notes": null,
             "in_hand_date": null,
             "expiration_datetime": "1/1/2020 12:00:00 AM"
@@ -165,7 +171,10 @@ Array of TicketBlock objects
             "ga": false,
             "electronic": false,
             "splits": "1,2,3,4,5,6",
+            "face_value": 30,
             "price": 21,
+            "rating": 4,
+            "rating_display": "FourStar",
             "notes": null,
             "in_hand_date": null,
             "expiration_datetime": "1/1/2020 12:00:00 AM"
@@ -182,7 +191,10 @@ Array of TicketBlock objects
             "ga": false,
             "electronic": false,
             "splits": "1,2,3,4,5,6,7,8",
+            "face_value": 30,
             "price": 21,
+            "rating": 4,
+            "rating_display": "FourStar",
             "notes": null,
             "in_hand_date": null,
             "expiration_datetime": "1/1/2020 12:00:00 AM"
