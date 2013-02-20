@@ -1,4 +1,4 @@
-The transaction API provides two methods for synchronizing transactional information between your system and ScoreBig's. One is to do it synchronously as the order is happening. This requires a publicly available REST API on your end that conforms to our request/response format. The other option is to use our asynchronous trnasaction API, polling it periodically to find open orders.
+The transaction API provides two methods for synchronizing transactional information between your system and ScoreBig's. One is to do it synchronously as the order is happening. This requires a publicly available REST API on your end that conforms to our request/response format. The other option is to use our asynchronous transaction API, polling it periodically to find open orders.
 
 #Synchronous Order System
 
@@ -6,8 +6,8 @@ When a user completed a transaction, we will POST to a url of your choice (Order
 
 ```javascript
 {
-    orderId: string, //our order Id
-    ticketBlockId: string, //your ticketblock id)
+    order_id: string, //ScoreBig order Id
+    ticket_id: string, //your ticket id)
     section: string,
     row: string,
     quantity: number,
@@ -19,10 +19,10 @@ Your system must return with the following:
 
 ```javascript
 {
-    seatNumbers: string, //Comma-separated list of seat numbers
-    shipNow: boolean, //true if you can ship the tickets immediately
-    shipDate: string, //Ship date in the case where ShipNow is false
-    eTicketFile: string //comma-separated list of base64 PDF files
+    seat_numbers: string, //Comma-separated list of seat numbers
+    show_now: boolean, //true if you can ship the tickets immediately
+    ship_date: string, //Ship date in the case where ShipNow is false
+    eticket_files: string //comma-separated list of base64 PDF files
 }
 ```
 
