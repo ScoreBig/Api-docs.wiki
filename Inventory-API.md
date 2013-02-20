@@ -298,38 +298,46 @@ quantity=2&start_seat=20&end_seat=21&price=16
         {
             "ticket_id": "777",
             "event_id": "00000000-0000-0000-0000-000000000001",
+            "event_name": "Test - Developer Testing Event",
+            "event_date_time": "1/2/2020 8:00:00 AM",
+            "venue": "Staples Center",
             "section": "MEZ",
             "row": "A",
-            "quantity": 4,
+            "quantity": 6,
             "start_seat": "20",
-            "end_seat": "23",
-            "ga": false,
+            "end_seat": "25",
+            "is_ga": false,
             "odd_even": false,
-            "price": "21"
+            "price": "22"
         },
         {
             "ticket_id": "666",
             "event_id": "00000000-0000-0000-0000-000000000001",
+            "event_name": "Test - Developer Testing Event",
+            "event_date_time": "1/2/2020 8:00:00 AM",
+            "venue": "Staples Center",
             "section": "MEZ",
-            "row": "B",
-            "quantity": 6,
+            "row": "23",
+            "quantity": 1,
             "start_seat": "20",
-            "end_seat": "25",
-            "ga": false,
+            "end_seat": "20",
+            "is_ga": false,
             "odd_even": false,
-            "price": "21"
+            "price": "22"
         },
         {
-            "ticket_id": "777",
-            "event_id": "00000000-0000-0000-0000-000000000001",
+            "ticket_id": "555",
+            "event_name": "Test - Developer Testing Event",
+            "event_date_time": "1/2/2020 8:00:00 AM",
+            "venue": "Staples Center",
             "section": "MEZ",
-            "row": "C",
-            "quantity": 8,
+            "row": "23",
+            "quantity": 1,
             "start_seat": "20",
-            "end_seat": "27",
-            "ga": false,
+            "end_seat": "20",
+            "is_ga": false,
             "odd_even": false,
-            "price": "21"
+            "price": "22"
         }
     ]
 }
