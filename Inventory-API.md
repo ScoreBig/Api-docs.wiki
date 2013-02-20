@@ -25,6 +25,8 @@ To request access to the Inventory API, please contact ScoreBig.
 |splits|string|Indicates valid splits for this TicketBlock (up to 8)|
 |face_value|decimal|Face value of the ticket|
 |price|decimal|Your price for the ticket|
+|rating|int|the rating for this ticket|
+|rating_display|string|the user-friendly name of the seat rating|
 |notes|string||
 |in_hand_date|date|Indicates when tickets will be available for delivery|
 |expiration_datetime|datetime|Indicates when tickets will be taken off ScoreBig|
