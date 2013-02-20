@@ -41,13 +41,21 @@ To request access to the Inventory API, please contact ScoreBig.
 
 ###Method: GetTicketBlock
 
-|||
-|---|---|
-|**Method Name**|GetTicketBlock|
-|**Description**|Returns TicketBlock identified by ticket_id|
-|**HTTP Method**|GET|
-|**URI**|/tickets/:ticket_id <br/>/tickets?ticket_id=:ticket_id|
-|**Returns**|TicketBlock|
+######Description
+
+Returns TicketBlock identified by ticket_id
+
+######URI
+
+`/tickets/:ticket_id`
+
+######HTTP Method
+
+`GET`
+
+######Returns
+
+TicketBlock object
 
 ######Parameters
 
@@ -92,13 +100,22 @@ To request access to the Inventory API, please contact ScoreBig.
 
 ###Method: GetTicketBlocksForEvent
 
-|||
-|---|---|
-|**Method Name**|GetTicketBlocksForEvent|
-|**Description**|Gets your inventory for specific Event|
-|**HTTP Method**|GET|
-|**URI**|/tickets/?event_id=:event_id|
-|**Returns**|List of TicketBlock|
+######Description
+
+Gets your inventory for specific Event
+
+######URI
+
+`/tickets/?event_id=:event_id`
+
+
+######HTTP Method
+
+`GET`
+
+######Returns
+
+Array of TicketBlock objects
 
 ######Parameters
 
@@ -176,23 +193,31 @@ To request access to the Inventory API, please contact ScoreBig.
 
 The following methods allow you to insert or update inventory on ScoreBig.com.
 
+This is not a differencing system, so new blocks will be added and existing blocks will be updated. If you delete a block on your side, please make sure to call the Delete Inventory method to remove it from our system so we don't sell it. Merely excluding it from a future import will not remove it from our system.
+
 ######Event Matching
 
 One of the requirements is that the ticket is matched to an existing event in our system.  If an event_id is provided, the system will verify that the event_id exists in our system. If there is no event_id, it will attempt to identify the event based on the event_date_time and the venue.  If not suitable match is found based on the information given, then an error will be returned in the response.
 
-This is not a differencing system, so new blocks will be added and existing blocks will be updated. If you delete a block on your side, please make sure to call the Delete Inventory method to remove it from our system so we don't sell it. Merely excluding it from a future import will not remove it from our system.
-
 ###Method: InsertOrUpdateTicketBlock
 
-If a ticket, identified by ticket_id, already exists, then this method will update that existing ticket, using just the fields that were passed in the request.  If a ticket does not currently exist, then this method will validate that you have supplied all the required fields before inserting it into our system
+######Description
 
-|||
-|---|---|
-|**Method Name**|InsertOrUpdateTicketBlock|
-|**Description**|Inserts new TicketBlock or updates if it already exists.|
-|**HTTP Method**|PUT|
-|**URI**|/tickets/:ticket_id|
-|**Returns**|TicketResult|
+Inserts new TicketBlock or updates if it already exists.
+
+If the ticket already exists, then only the fields that were passed in the request will get updated.  If the ticket does not currently exist, then the request will be validated to ensure that you have supplied all the required fields.
+
+######URI
+
+`/tickets/:ticket_id`
+
+######HTTP Method
+
+`PUT`
+
+######Returns
+
+TicketResult object
 
 ######Parameters
 
@@ -311,19 +336,27 @@ quantity=2&start_seat=20&end_seat=21&price=16
 
 ###Method: BulkInsertOrUpdateTicketBlocks
 
-|||
-|---|---|
-|**Method Name**|BulkInsertOrUpdateTicketBlocks|
-|**Description**|Bulk inserts or updates ticket blocks.|
-|**HTTP Method**|POST|
-|**URI**|/tickets|
-|**Returns**|List of TicketResult|
+######Description
+
+Bulk inserts or updates ticket blocks.
+
+######URI
+
+`/tickets`
+
+######HTTP Method
+
+`POST`
+
+######Returns
+
+Array of TicketResult objects
 
 ######Parameters
 
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
-|tickets|array of tickets||Y|List of JSON objects representing each ticket request.|
+|tickets|array of tickets||Y|Array of JSON objects representing each ticket request.|
 
 ######Sample Request
 
@@ -406,13 +439,21 @@ quantity=2&start_seat=20&end_seat=21&price=16
 
 ###Method: DeleteTicketBlock
 
-|||
-|---|---|
-|**Method Name**|DeleteTicketBlock|
-|**Description**|Deletes the TicketBlock identified by ticket_id|
-|**HTTP Method**|DELETE|
-|**URI**|/tickets/:ticket_id|
-|**Return**|Result|
+######Description
+
+Deletes the TicketBlock identified by ticket_id.
+
+######URI
+
+`/tickets/:ticket_id`
+
+######HTTP Method
+
+`DELETE`
+
+######Return
+
+Result object
 
 ######Parameters
 
@@ -436,13 +477,21 @@ quantity=2&start_seat=20&end_seat=21&price=16
 
 ###Method: BulkDeleteTicketBlocks
 
-|||
-|---|---|
-|**Method Name**|BulkDeleteTicketBlocks|
-|**Description**|Deletes TicketBlocks identified by the list of ticket_ids|
-|**HTTP Method**|POST|
-|**URI**|/tickets/delete|
-|**Returns**|Result|
+######Description
+
+Deletes TicketBlocks identified by the list of ticket_ids.
+
+######URI
+
+`/tickets/delete`
+
+######HTTP Method
+
+`POST`
+
+######Returns
+
+Result object.
 
 ######Parameters
 
