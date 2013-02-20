@@ -174,7 +174,7 @@ This is not a differencing system, so new blocks will be added and existing bloc
 |---|---|---|---|
 |api_key|guid|**required**|passed in the headers or query parameters|
 |ticket_id|string|**required**|your unique ID for this ticket.|
-|event_id|guid|optional|the ScoreBig ID for an event. use this for improved performance.|
+|event_id|guid|optional|ScoreBig event ID.|
 |event_date_time|string|**required**|Local event date time, in the format of MM-dd-yyyy hh:mm zz|
 |venue|string|**required**|Venue name. Please use current name of the venue|
 |venue_address|string|optional|Can improve event matching if provided|
@@ -306,7 +306,7 @@ quantity=2&start_seat=20&end_seat=21&price=16
             "quantity": 6,
             "start_seat": "20",
             "end_seat": "25",
-            "is_ga": false,
+            "electronic": false,
             "odd_even": false,
             "price": "22"
         },
@@ -321,7 +321,7 @@ quantity=2&start_seat=20&end_seat=21&price=16
             "quantity": 1,
             "start_seat": "20",
             "end_seat": "20",
-            "is_ga": false,
+            "electronic": false,
             "odd_even": false,
             "price": "22"
         },
@@ -335,7 +335,7 @@ quantity=2&start_seat=20&end_seat=21&price=16
             "quantity": 1,
             "start_seat": "20",
             "end_seat": "20",
-            "is_ga": false,
+            "electronic": false,
             "odd_even": false,
             "price": "22"
         }
