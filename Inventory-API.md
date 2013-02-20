@@ -35,7 +35,7 @@ This function returns a TicketBlock object for a specific ticket_id.
 
 |Parameter|Type|Occurrence|Description|
 |---|---|---|---|
-|api_key|guid|**required**||
+|api_key|guid|**required**|passed in the headers or query parameters|
 |ticket_id|string|conditional|your unique ID for this ticket. **required** if event_id is not provided.|
 |event_id|guid|conditional|the ScoreBig ID for an event. **required** if ticket_id is not provided.|
 
@@ -147,7 +147,21 @@ _**note:** both URLs represent the same resource: a Ticket with ID '12345'_
 
 ##Method: Insert/Update Inventory
 
-This method takes in a listing of your TicketBlocks and imports them into our system. If event ids are provided, it will quickly find the appropriate events and save the blocks to them. Otherwise, the system will attempt to heuristically match TicketBlocks to their corresponding event in our system. This is not a differencing system, so new blocks will be added and existing blocks will be updated. If you delete a block on your side, please make sure to call the Delete Inventory method to remove it from our system so we don't sell it. Merely excluding it from a future import will not remove it from our system.
+This method allows you to insert or update inventory on ScoreBig.com.
+
+_Single or Bulk_
+
+There are 2 options for inserting/updating inventory: single or bulk.  In single mode, the parameters are a JSON object representing a single ticket block.  In bulk mode, the parameters are an array of JSON objects representing each ticket block.
+
+_Insert or Update_
+
+If a ticket, identified by ticket_id, already exists, then this method will update that existing ticket, using just the fields that were passed in the request.  If a ticket does not currently exist, then this method will validate that you have supplied all the required fields before inserting it into our system.
+
+_Event Matching_
+
+One of the requirements is that the ticket is matched to an existing event in our system.  If an event_id is provided, the system will verify that the event_id exists in our system. If there is no event_id, it will attempt to identify the event based on the event_date_time and the venue.  If not suitable match is found based on the information given, then an error will be returned in the response.
+
+This is not a differencing system, so new blocks will be added and existing blocks will be updated. If you delete a block on your side, please make sure to call the Delete Inventory method to remove it from our system so we don't sell it. Merely excluding it from a future import will not remove it from our system.
 
 ###URI
 
@@ -160,7 +174,7 @@ This method takes in a listing of your TicketBlocks and imports them into our sy
 
 |Parameter|Type|Occurrence|Description|
 |---|---|---|---|
-|api_key|guid|**required**||
+|api_key|guid|**required**|passed in the headers or query parameters|
 |ticket_id|string|**required**|your unique ID for this ticket.|
 |event_id|guid|optional|the ScoreBig ID for an event. use this for improved performance.|
 |event_date_time|string|**required**|Local event date time, in the format of MM-dd-yyyy hh:mm zz|
@@ -362,8 +376,8 @@ This function will take a list of ticketblock ids and remove them from our syste
 
 |Parameter|Type|Occurrence|Description|
 |---|---|---|---|
-|api_key|guid|**required**||
-|ticket_id|string|**required**|list of ticket_ids to be deleted.|
+|api_key|guid|**required**|passed in the headers or query parameters|
+|ticket_id|string|**required**|single ticket_id or list of ticket_ids to be deleted.|
 
 ###Example #1 - Delete Single Ticket
 
