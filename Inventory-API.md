@@ -6,58 +6,62 @@ Please note that any inventory that is added via the API will get overwritten if
 
 To request access to the Inventory API, please contact ScoreBig.
 
-##Object: TicketBlock
+##Objects
+
+###Object: TicketBlock
 
 |Field|Type|Description|
 |---|---|---|
-|ticket_id|string|your unique ID for this ticket|
+|ticket_id|string|Your unique ID for this ticket|
 |event_id|string|ScoreBig event ID|
 |section|string||
 |row|string||
 |quantity|string||
 |start_seat|string||
 |end_seat|string||
-|odd_even|bool|indicates odd/even seating (e.g. "1,3,5" or "2,4,6")|
-|electronic|bool|indicates whether or not eTickets are available for this TicketBlock|
-|ga|bool|indicates whether or not the tickets are general admission|
-|splits|string|indicates valid splits for this TicketBlock (up to 8)|
-|face_value|decimal|face value of the ticket|
-|price|decimal|your price for the ticket|
+|odd_even|bool|Indicates odd/even seating (e.g. "1,3,5" or "2,4,6")|
+|electronic|bool|Indicates whether or not eTickets are available for this TicketBlock|
+|ga|bool|Indicates whether or not the tickets are general admission|
+|splits|string|Indicates valid splits for this TicketBlock (up to 8)|
+|face_value|decimal|Face value of the ticket|
+|price|decimal|Your price for the ticket|
 |notes|string||
-|in_hand_date|date|indicates when tickets will be available for delivery|
-|expiration_datetime|string|indicates when tickets will be taken off ScoreBig|
+|in_hand_date|date|Indicates when tickets will be available for delivery|
+|expiration_datetime|datetime|Indicates when tickets will be taken off ScoreBig|
 
-##Method: Get Inventory
+###Object: TicketResult
 
-This function returns a TicketBlock object for a specific ticket_id.
+|Field|Type|Description|
+|---|---|---|
+|ticket_id|string|Your unique ID for this ticket|
+|success|bool|Indicates whether or not operation succeeded|
+|message|string|Message associated with ticket|
 
-###URI
+##Methods
 
-|HTTP Method|URI|Description|
-|---|:---|---|
-|GET|/{:version}/tickets/{:ticket_id}|returns TicketBlock identified by ticket_id|
-|GET|/{:version}/tickets?ticket_id={:ticket_id}|returns TicketBlock identified by ticket_id|
-|GET|/{:version}/tickets?event_={:event_id}|returns listing of TicketBlocks for specific Event|
+###Method: GetTicketBlock
 
-###Input Parameters
+|||
+|---|---|
+|**Method Name**|GetTicketBlock|
+|**Description**|Returns TicketBlock identified by ticket_id|
+|**HTTP Method**|GET|
+|**URI**|/tickets/:ticket_id <br/>/tickets?ticket_id=:ticket_id|
+|**Returns**|TicketBlock|
 
-|Parameter|Type|Occurrence|Description|
-|---|---|---|---|
-|api_key|guid|**required**|passed in the headers or query parameters|
-|ticket_id|string|conditional|your unique ID for this ticket. **required** if event_id is not provided.|
-|event_id|guid|conditional|the ScoreBig ID for an event. **required** if ticket_id is not provided.|
+######Parameters
 
-###Example #1 - Single TicketBlock
+|Name|Type|Default|Required|Description|
+|---|---|---|---|---|
+|ticket_id|string||Y|Your unique ID for this ticket.|
 
-#####_Request_
+######Sample Request
 
 `GET` `http://developer.api.scorebig.com/1/tickets/12345?api_key=abcde`
 
 `GET` `http://developer.api.scorebig.com/1/tickets?api_key=abcde&ticket_id=12345`
 
-_**note:** both URLs represent the same resource: a Ticket with ID '12345'_
-
-#####_Response_
+######Sample Response
 
 ```javascript
 {
@@ -85,13 +89,28 @@ _**note:** both URLs represent the same resource: a Ticket with ID '12345'_
 }
 ```
 
-###Example #2 - All TicketBlocks for an Event
 
-#####_Request_
+###Method: GetTicketBlocksForEvent
+
+|||
+|---|---|
+|**Method Name**|GetTicketBlocksForEvent|
+|**Description**|Gets your inventory for specific Event|
+|**HTTP Method**|GET|
+|**URI**|/tickets/?event_id=:event_id|
+|**Returns**|List of TicketBlock|
+
+######Parameters
+
+|Name|Type|Default|Required|Description|
+|---|---|---|---|---|
+|event_id|guid||Y|ScoreBig event ID.|
+
+######Sample Request
 
 `GET` `http://developer.api.scorebig.com/1/tickets?api_key=abcde&event_id=2234533`
 
-#####_Response_
+######Sample Response
 
 ```javascript
 {
@@ -153,58 +172,56 @@ _**note:** both URLs represent the same resource: a Ticket with ID '12345'_
 }
 ```
 
-##Method: Insert/Update Inventory
+##Methods for Managing Inventory
 
-This method allows you to insert or update inventory on ScoreBig.com.
+The following methods allow you to insert or update inventory on ScoreBig.com.
 
-There are 2 options for inserting/updating inventory: single or bulk.  In single mode, the parameters are a JSON object representing a single ticket block.  In bulk mode, the parameters are an array of JSON objects representing each ticket block.
-
-_Insert or Update_
-
-If a ticket, identified by ticket_id, already exists, then this method will update that existing ticket, using just the fields that were passed in the request.  If a ticket does not currently exist, then this method will validate that you have supplied all the required fields before inserting it into our system.
-
-_Event Matching_
+######Event Matching
 
 One of the requirements is that the ticket is matched to an existing event in our system.  If an event_id is provided, the system will verify that the event_id exists in our system. If there is no event_id, it will attempt to identify the event based on the event_date_time and the venue.  If not suitable match is found based on the information given, then an error will be returned in the response.
 
 This is not a differencing system, so new blocks will be added and existing blocks will be updated. If you delete a block on your side, please make sure to call the Delete Inventory method to remove it from our system so we don't sell it. Merely excluding it from a future import will not remove it from our system.
 
-###URI
+###Method: InsertOrUpdateTicketBlock
 
-|HTTP Method|URI|Description|
-|---|:---|---|
-|PUT|/{:version}/tickets/{:ticket_id}|inserts or updates a TicketBlock identified by ticket_id|
-|POST|/{:version}/tickets|bulk inserts or updates multiple TicketBlocks|
+If a ticket, identified by ticket_id, already exists, then this method will update that existing ticket, using just the fields that were passed in the request.  If a ticket does not currently exist, then this method will validate that you have supplied all the required fields before inserting it into our system
 
-###Input Parameters
+|||
+|---|---|
+|**Method Name**|InsertOrUpdateTicketBlock|
+|**Description**|Inserts new TicketBlock or updates if it already exists.|
+|**HTTP Method**|PUT|
+|**URI**|/tickets/:ticket_id|
+|**Returns**|TicketResult|
 
-|Parameter|Type|Occurrence|Description|
-|---|---|---|---|
-|api_key|guid|**required**|passed in the headers or query parameters|
-|ticket_id|string|**required**|your unique ID for this ticket.|
-|event_id|guid|optional|ScoreBig event ID.|
-|event_date_time|string|**required**|Local event date time, in the format of MM-dd-yyyy hh:mm zz|
-|venue|string|**required**|Venue name. Please use current name of the venue|
-|venue_address|string|optional|Can improve event matching if provided|
-|venue_city|string|optional|Can improve event matching if provided|
-|venue_state|string|optional|Can improve event matching if provided|
-|section|string|**required**||
-|row|string|**required**||
-|quantity|int|**required**||
-|start_seat|string|**required**||
-|end_seat|string|**required**||
-|odd_even|bool|optional|Specifies if seats are odd/even (e.g. 1,3,5 or 2,4,6). default is FALSE|
-|splits|string|optional|Comma-separated list of valid splits, i.e. 2,3,4,6,8. Max split is 8.|
-|price|decimal|**required**|Your price for the ticket|
-|electronic|bool|optional|Whether or not e-tickets are available. default is FALSE|
-|in_hand_date|string|optional|The date the listing can be shipped|
-|notes|string|optional|Any notes or comments associated with this ticket|
+######Parameters
+
+|Name|Type|Default|Required|Description|
+|---|---|---|---|---|
+|ticket_id|string||Y|Your unique ID for this ticket.|
+|event_id|guid|||ScoreBig event ID.|
+|event_date_time|string||Y|Local event date time, in the format of MM-dd-yyyy hh:mm zz|
+|venue|string||Y|Venue name.|
+|venue_address|string|||Can improve event matching if provided.|
+|venue_city|string|||Can improve event matching if provided.|
+|venue_state|string|||Can improve event matching if provided.|
+|section|string||Y||
+|row|string||Y||
+|quantity|int||Y||
+|start_seat|string||Y||
+|end_seat|string||Y||
+|odd_even|bool|||Specifies if seats are odd/even (e.g. 1,3,5 or 2,4,6). default is FALSE|
+|splits|string|||Comma-separated list of valid splits, i.e. 2,3,4,6,8. Max split is 8.|
+|price|decimal||Y|Your price for the ticket|
+|electronic|bool|||Whether or not e-tickets are available. default is FALSE|
+|in_hand_date|string|||The date the listing can be shipped|
+|notes|string|||Any notes or comments associated with this ticket|
 
 _**NOTE:** for update requests, only ticket_id is required_
 
-###Example #1 - Insert Single TicketBlock
+####Example #1 - Insert TicketBlock
 
-####_Request (json)_ 
+######Sample Request (json)
 
 `PUT` `http://developer.api.scorebig.com/1/tickets/222`
 
@@ -224,7 +241,7 @@ _**NOTE:** for update requests, only ticket_id is required_
 }
 ```
 
-####_Request (alternate)_
+######Sample Request (alternate)
 
 `PUT` `http://developer.api.scorebig.com/1/tickets/222`
 
@@ -234,7 +251,7 @@ _**NOTE:** for update requests, only ticket_id is required_
 event_id=00000000-0000-0000-0000-000000000001&section=MEZ&row=B&quantity=4&start_seat=20&end_seat=23&odd_even=false&price=21
 ```
 
-####_Response_
+######Sample Response
 
 ```javascript
 {
@@ -249,9 +266,9 @@ event_id=00000000-0000-0000-0000-000000000001&section=MEZ&row=B&quantity=4&start
 }
 ```
 
-###Example #2 - Update Single TicketBlock
+####Example #2 - Update TicketBlock
 
-####_Request (json)_ 
+######Sample Request (json)
 
 `PUT` `http://developer.api.scorebig.com/1/tickets/222`
 
@@ -267,7 +284,7 @@ event_id=00000000-0000-0000-0000-000000000001&section=MEZ&row=B&quantity=4&start
 }
 ```
 
-####_Request (alternate)_
+######Sample Request (alternate)
 
 `PUT` `http://developer.api.scorebig.com/1/tickets/222`
 
@@ -277,7 +294,7 @@ event_id=00000000-0000-0000-0000-000000000001&section=MEZ&row=B&quantity=4&start
 quantity=2&start_seat=20&end_seat=21&price=16
 ```
 
-####_Response_
+######Sample Response
 
 ```javascript
 {
@@ -292,9 +309,23 @@ quantity=2&start_seat=20&end_seat=21&price=16
 }
 ```
 
-###Example #3 - Bulk Insert Multiple TicketBlocks
+###Method: BulkInsertOrUpdateTicketBlocks
 
-####_Request_
+|||
+|---|---|
+|**Method Name**|BulkInsertOrUpdateTicketBlocks|
+|**Description**|Bulk inserts or updates ticket blocks.|
+|**HTTP Method**|POST|
+|**URI**|/tickets|
+|**Returns**|List of TicketResult|
+
+######Parameters
+
+|Name|Type|Default|Required|Description|
+|---|---|---|---|---|
+|tickets|array of tickets||Y|List of JSON objects representing each ticket request.|
+
+######Sample Request
 
 `POST` `http://developer.api.scorebig.com/1/tickets`
 
@@ -350,9 +381,7 @@ quantity=2&start_seat=20&end_seat=21&price=16
     ]
 }
 ```
-####_Response_
-
-The response will be a list results, one for each TicketBlock, that details what happened to each block.
+######Sample Response
 
 ```javascript
 {
@@ -375,33 +404,27 @@ The response will be a list results, one for each TicketBlock, that details what
 }
 ```
 
-##Method: Delete Inventory
+###Method: DeleteTicketBlock
 
-This function will take a list of ticketblock ids and remove them from our system immediately.
+|||
+|---|---|
+|**Method Name**|DeleteTicketBlock|
+|**Description**|Deletes the TicketBlock identified by ticket_id|
+|**HTTP Method**|DELETE|
+|**URI**|/tickets/:ticket_id|
+|**Return**|Result|
 
-###URI
+######Parameters
 
-|HTTP Method|URI|Description|
-|---|:---|---|
-|DELETE|/{:version}/tickets/{:ticket_id}|deletes TicketBlock identified by ticket_id|
-|POST|/{:version}/tickets/delete|deletes all TicketBlocks identified by list of ticket_id|
+|Name|Type|Default|Required|Description|
+|---|---|---|---|---|
+|ticket_id|string||Y|ticket_id to be deleted.|
 
-###Input Parameters
-
-|Parameter|Type|Occurrence|Description|
-|---|---|---|---|
-|api_key|guid|**required**|passed in the headers or query parameters|
-|ticket_id|string|**required**|single ticket_id or list of ticket_ids to be deleted.|
-
-###Example #1 - Delete Single Ticket
-
-####_Request_
+######Sample Request
 
 `DELETE` `http://developer.api.scorebig.com/1/tickets/222`
 
-####_Response_
-
-The response will be a message indicating the results of the delete operation.
+######Sample Response
 
 ```javascript
 {
@@ -411,9 +434,23 @@ The response will be a message indicating the results of the delete operation.
 }
 ```
 
-###Example #2 - Bulk Delete Tickets
+###Method: BulkDeleteTicketBlocks
 
-####_Request_
+|||
+|---|---|
+|**Method Name**|BulkDeleteTicketBlocks|
+|**Description**|Deletes TicketBlocks identified by the list of ticket_ids|
+|**HTTP Method**|POST|
+|**URI**|/tickets/delete|
+|**Returns**|Result|
+
+######Parameters
+
+|Name|Type|Default|Required|Description|
+|---|---|---|---|---|
+|ticket_id|array of string||Y|list of ticket_ids to be deleted.|
+
+######Sample Request
 
 `POST` `http://developer.api.scorebig.com/1/tickets/delete`
 
@@ -428,9 +465,7 @@ The response will be a message indicating the results of the delete operation.
 }
 ```
 
-####_Response_
-
-The response will be a message indicating the results of the delete operation.
+######Sample Response
 
 ```javascript
 {
