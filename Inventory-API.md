@@ -210,7 +210,8 @@ This method takes in a listing of your TicketBlocks and imports them into our sy
     "count" : 1,
     "results" : [{
             "ticket_id" : "222",
-            "result" : "Success"
+            "success" : true,
+            "message" : "New ticket added to queue."
         }
     ]
 }
@@ -274,18 +275,18 @@ The response will be a list results, one for each TicketBlock, that details what
 {
     "type" : "TicketResult",
     "count" : 3,
-    "results" : [
-        {
+    "results" : [{
             "ticket_id" : "777",
-            "result" : "Success"
-        }, 
-        {
+            "success" : true,
+            "message" : "New ticket added to queue."
+        }, {
             "ticket_id" : "666",
-            "result" : "Success"
-        }, 
-        {
+            "success" : true,
+            "message" : "New ticket added to queue."
+        }, {
             "ticket_id" : "555",
-            "result" : "More than one event was detected.  Try using an explicit Event ID in your request."
+            "success" : false,
+            "message" : "More than one event was detected.  Try using an explicit Event ID in your request."
         }
     ]
 }
