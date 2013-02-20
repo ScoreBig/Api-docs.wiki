@@ -1,3 +1,11 @@
+##Overview
+
+The Inventory API allows partners to manage inventory on ScoreBig.com in real-time.
+
+Please note that any inventory that is added via the API will get overwritten if a CSV import is performed.
+
+To request access to the Inventory API, please contact ScoreBig.
+
 ##Object: TicketBlock
 
 |Field|Type|Description|
