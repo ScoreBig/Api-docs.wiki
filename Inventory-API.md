@@ -149,8 +149,6 @@ _**note:** both URLs represent the same resource: a Ticket with ID '12345'_
 
 This method allows you to insert or update inventory on ScoreBig.com.
 
-_Single or Bulk_
-
 There are 2 options for inserting/updating inventory: single or bulk.  In single mode, the parameters are a JSON object representing a single ticket block.  In bulk mode, the parameters are an array of JSON objects representing each ticket block.
 
 _Insert or Update_
