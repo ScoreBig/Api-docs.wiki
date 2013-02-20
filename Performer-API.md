@@ -2,7 +2,8 @@
 
 ###Performer
 
-|Field|Type|Description|Value Contstraints|Nullable|
+|Field|Type|Description|Value Constraints|Nullable|
+|---|---|---|---|---|
 |id|guid|ScoreBig ID for this performer.||no|
 |name|string|Performer name.||no|
 
