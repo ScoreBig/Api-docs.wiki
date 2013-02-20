@@ -298,7 +298,7 @@ Event object.
 }
 ```
 
-######SampleResponse (verbose)
+######Sample Response (verbose)
 
 ```javascript
 {
