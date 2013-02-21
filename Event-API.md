@@ -104,7 +104,7 @@ An array of Event objects.  If your search yields no events, an empty array with
 
 ######Sample Request
 
-`GET` `http://developer.api.scorebig.com/1/events`
+`GET` `http://api.developer.scorebig.com/1/events`
 
 To get all available events (could take up to 20 seconds to return)
 
@@ -209,9 +209,9 @@ Event object.
 
 ######Sample Request
 
-`GET` `http://developer.api.scorebig.com/1/events/a20c6aa0-de40-483e-bf61-a0f30129d180`
+`GET` `http://api.developer.scorebig.com/1/events/a20c6aa0-de40-483e-bf61-a0f30129d180`
 
-`GET` `http://developer.api.scorebig.com/1/events/a20c6aa0-de40-483e-bf61-a0f30129d180?verbose=true`
+`GET` `http://api.developer.scorebig.com/1/events/a20c6aa0-de40-483e-bf61-a0f30129d180?verbose=true`
 
 ######Sample Response (default)
 
