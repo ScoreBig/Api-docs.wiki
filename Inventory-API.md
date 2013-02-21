@@ -67,9 +67,9 @@ TicketBlock object
 
 ######Sample Request
 
-`GET` `http://developer.api.scorebig.com/1/tickets/777?api_key=abcde`
+`GET` `http://api.developer.scorebig.com/1/tickets/777?api_key=abcde`
 
-`GET` `http://developer.api.scorebig.com/1/tickets?api_key=abcde&ticket_id=777`
+`GET` `http://api.developer.scorebig.com/1/tickets?api_key=abcde&ticket_id=777`
 
 ######Sample Response
 
@@ -130,7 +130,7 @@ Array of TicketBlock objects
 
 ######Sample Request
 
-`GET` `http://developer.api.scorebig.com/1/tickets?api_key=abcde&event_id=2234533`
+`GET` `http://api.developer.scorebig.com/1/tickets?api_key=abcde&event_id=2234533`
 
 ######Sample Response
 
@@ -262,7 +262,7 @@ _**NOTE:** for update requests, only ticket_id is required_
 
 ######Sample Request (json)
 
-`PUT` `http://developer.api.scorebig.com/1/tickets/222`
+`PUT` `http://api.developer.scorebig.com/1/tickets/222`
 
 `Content-Type: application/json; charset=utf-8`
 
@@ -282,7 +282,7 @@ _**NOTE:** for update requests, only ticket_id is required_
 
 ######Sample Request (alternate)
 
-`PUT` `http://developer.api.scorebig.com/1/tickets/222`
+`PUT` `http://api.developer.scorebig.com/1/tickets/222`
 
 `Content-Type: application/x-www-form-urlencoded`
 
@@ -309,7 +309,7 @@ event_id=00000000-0000-0000-0000-000000000001&section=MEZ&row=B&quantity=4&start
 
 ######Sample Request (json)
 
-`PUT` `http://developer.api.scorebig.com/1/tickets/222`
+`PUT` `http://api.developer.scorebig.com/1/tickets/222`
 
 `Content-Type: application/json; charset=utf-8`
 
@@ -325,7 +325,7 @@ event_id=00000000-0000-0000-0000-000000000001&section=MEZ&row=B&quantity=4&start
 
 ######Sample Request (alternate)
 
-`PUT` `http://developer.api.scorebig.com/1/tickets/222`
+`PUT` `http://api.developer.scorebig.com/1/tickets/222`
 
 `Content-Type: application/x-www-form-urlencoded`
 
@@ -374,7 +374,7 @@ Array of TicketResult objects
 
 ######Sample Request
 
-`POST` `http://developer.api.scorebig.com/1/tickets`
+`POST` `http://api.developer.scorebig.com/1/tickets`
 
 `Content-Type: application/json; charset=utf-8`
 
@@ -477,7 +477,7 @@ Result object
 
 ######Sample Request
 
-`DELETE` `http://developer.api.scorebig.com/1/tickets/222`
+`DELETE` `http://api.developer.scorebig.com/1/tickets/222`
 
 ######Sample Response
 
@@ -515,7 +515,7 @@ Result object.
 
 ######Sample Request
 
-`POST` `http://developer.api.scorebig.com/1/tickets/delete`
+`POST` `http://api.developer.scorebig.com/1/tickets/delete`
 
 `Content-Type: application/json; charset=utf-8`
 
