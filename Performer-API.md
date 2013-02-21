@@ -27,6 +27,10 @@ Gets all performers.
 
 Array of Performer objects.
 
+######Parameters
+
+None at this time.
+
 ######Sample Request
 
 `GET` `https://developer.api.scorebig.com/1/performers?api_key=12345`
