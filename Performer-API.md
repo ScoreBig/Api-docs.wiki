@@ -1,6 +1,6 @@
 ##Objects
 
-###Performer
+###Object: Performer
 
 |Field|Type|Description|Value Constraints|Nullable|
 |---|---|---|---|---|
