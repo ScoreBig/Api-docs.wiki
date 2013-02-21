@@ -33,7 +33,7 @@ None at this time.
 
 ######Sample Request
 
-`GET` `https://developer.api.scorebig.com/1/performers?api_key=12345`
+`GET` `https://api.developer.scorebig.com/1/performers?api_key=12345`
 
 ######Sample Response
 
