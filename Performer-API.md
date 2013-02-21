@@ -35,8 +35,6 @@ None at this time.
 
 `GET` `https://developer.api.scorebig.com/1/performers?api_key=12345`
 
-Gets all performers (could take up to 20 seconds to return)
-
 ######Sample Response
 
 ```javascript
