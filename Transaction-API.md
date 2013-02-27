@@ -37,18 +37,86 @@ Our system will then HTTP POST to your system (Confirmation URL) with the follow
 }
 ```
 
-#Asynchronous Order System
+#Fulfillment API (Asynchronous Order System)
 
-In the event your system does not support synchronous transaction handling, we allow you to call this API to retrieve orders periodically and act on them if necessary.
+In the event your system does not support synchronous transaction handling, we allow you to call the Fulfillment API to retrieve orders periodically and act on them if necessary.
 
-GetOrders
+##Methods
 
-GetOrder
+###Method: GetOrder
 
-ConfirmOrder
+######Description
 
-RejectOrder
+Returns all open orders (by default)
 
-CreateAirbill
+######URI
 
-GetAirbill
+`/orders`
+
+######HTTP Method
+
+`GET`
+
+######Returns
+
+List of Order Objects
+
+######Parameters
+
+|Name|Type|Default|Required|Description|
+|---|---|---|---|---|
+|confirmation_number|string||N|ScoreBig-issued confirmation number.|
+
+######Sample Request
+
+`GET` `http://api.developer.scorebig.com/1/orders
+
+######Sample Response
+
+```javascript
+{
+    "type": "OrderResult",
+    "count": 2,
+    "results": [
+        {
+            "confirmation_number": "577693309",
+            "ticket_id": null,
+            "event_id": "00000000-0000-0000-0000-000000000002",
+            "event_name": "San Jose Sharks at LA Kings",
+            "event_date_time": "1/2/2020 8:00:00 AM",
+            "venue": "Staples Center",
+            "section": "2",
+            "row": "10",
+            "quantity": 4,
+            "seats": "1-4",
+            "price": 77,
+            "notes": null,
+            "status": "open"
+        },
+        {
+            "confirmation_number": "967980844",
+            "ticket_id": null,
+            "event_id": "00000000-0000-0000-0000-000000000005",
+            "event_name": "Checkout Integration Test (PrimaryTicketBlocks)",
+            "event_date_time": "1/2/2020 8:00:00 AM",
+            "venue": "Staples Center",
+            "section": "8",
+            "row": "10",
+            "quantity": 2,
+            "seats": "1-2",
+            "price": 97,
+            "notes": null,
+            "status": "open"
+        }
+    ]
+}
+```
+
+
+###Method: ConfirmOrder
+
+###Method: RejectOrder
+
+###Method: CreateAirbill
+
+###Method: GetAirbill
