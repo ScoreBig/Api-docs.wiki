@@ -173,6 +173,56 @@ Order Object
 
 ###Method: ConfirmOrder
 
+######Description
+
+Confirms the order
+
+######URI
+
+`/orders/confirm`
+
+######HTTP Method
+
+`POST`
+
+######Returns
+
+Result
+
+######Parameters
+
+|Name|Type|Default|Required|Description|
+|---|---|---|---|---|
+|confirmation_number|string||Y|ScoreBig-issued confirmation number.|
+|email|string|whatever is defined on your Account|N|If provided, an order notification will be sent.|
+|seats|string||Y|Comma-delimited list of seats.|
+|ship_now|bool||Y|Indicates if all tickets are ready to ship.|
+|ship_date|string||N|Required if ship_now is false. Indicates when tickets will be ready to ship.|
+|ticket_file|string||N|If ship_now is true, you can specify the eTickets in this field, otherwise an airbill will be generated|
+
+######Sample Request
+
+`POST` `http://api.developer.scorebig.com/1/orders/confirm`
+
+`Content-Type: application/json; charset=utf-8`
+
+```javascript
+{
+    "confirmation_number": "967980844",
+    "seats": "1,2",
+    "ship_now": true
+}
+```
+
+######Sample Response
+
+```javascript
+{
+    // TODO: provide sample response
+}
+```
+
+
 ###Method: RejectOrder
 
 ###Method: CreateAirbill
