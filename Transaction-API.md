@@ -117,7 +117,7 @@ List of Order Objects
 ```
 
 
-###Method: GetOrders
+###Method: GetOrder
 
 ######Description
 
