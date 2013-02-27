@@ -66,10 +66,14 @@ List of Order Objects
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
 |confirmation_number|string||N|ScoreBig-issued confirmation number.|
+|status|string|open|N|Filter by order status.  Valid values are "open", "closed", "cancelled".|
+|query|string||N|Free-form search string.  Searches event name.|
+|from|string||N|Filter by event dates starting from...|
+|to|string||N|Filter by event dates ending on...|
 
 ######Sample Request
 
-`GET` `http://api.developer.scorebig.com/1/orders
+`GET` `http://api.developer.scorebig.com/1/orders`
 
 ######Sample Response
 
@@ -97,7 +101,7 @@ List of Order Objects
             "confirmation_number": "967980844",
             "ticket_id": null,
             "event_id": "00000000-0000-0000-0000-000000000005",
-            "event_name": "Checkout Integration Test (PrimaryTicketBlocks)",
+            "event_name": "Los Angeles Lakers vs. Los Angeles Clippers",
             "event_date_time": "1/2/2020 8:00:00 AM",
             "venue": "Staples Center",
             "section": "8",
