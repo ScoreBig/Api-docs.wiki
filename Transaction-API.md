@@ -43,7 +43,7 @@ In the event your system does not support synchronous transaction handling, we a
 
 ##Methods
 
-###Method: GetOrder
+###Method: GetOrders
 
 ######Description
 
@@ -116,6 +116,60 @@ List of Order Objects
 }
 ```
 
+
+###Method: GetOrders
+
+######Description
+
+Returns single order identified by confirmation_number
+
+######URI
+
+`/orders/:confirmation_number`
+
+######HTTP Method
+
+`GET`
+
+######Returns
+
+Order Object
+
+######Parameters
+
+|Name|Type|Default|Required|Description|
+|---|---|---|---|---|
+|confirmation_number|string||Y|ScoreBig-issued confirmation number.|
+
+######Sample Request
+
+`GET` `http://api.developer.scorebig.com/1/orders/577693309`
+
+######Sample Response
+
+```javascript
+{
+    "type": "OrderResult",
+    "count": 1,
+    "results": [
+        {
+            "confirmation_number": "577693309",
+            "ticket_id": null,
+            "event_id": "00000000-0000-0000-0000-000000000002",
+            "event_name": "San Jose Sharks at LA Kings",
+            "event_date_time": "1/2/2020 8:00:00 AM",
+            "venue": "Staples Center",
+            "section": "2",
+            "row": "10",
+            "quantity": 4,
+            "seats": "1-4",
+            "price": 77,
+            "notes": null,
+            "status": "open"
+        }
+    ]
+}
+```
 
 ###Method: ConfirmOrder
 
