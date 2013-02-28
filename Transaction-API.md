@@ -187,7 +187,7 @@ Confirms the order
 
 ######Returns
 
-Result
+Result, with Message and OrderResult
 
 ######Parameters
 
@@ -218,7 +218,33 @@ Result
 
 ```javascript
 {
-    // TODO: provide sample response
+    "type" : "Result",
+    "count" : 1,
+    "results" : [{
+            "message" : "Successfully confirmed order.",
+            "data" : [{
+                    "confirmation_number" : "967980844",
+                    "ticket_id" : null,
+                    "event_id" : "00000000-0000-0000-0000-000000000005",
+                    "event_name" : "Lakers vs. Clippers",
+                    "event_date_time" : "1/2/2020 8:00:00 AM",
+                    "venue" : "Staples Center",
+                    "section" : "8",
+                    "row" : "10",
+                    "quantity" : 2,
+                    "seats" : "1,2",
+                    "price" : 97.00,
+                    "notes" : null,
+                    "status" : "closed",
+                    "delivery_method" : "Ship",
+                    "ship_date" : "2/28/2013",
+                    "tracking_number" : "794866478614",
+                    "shipping_label_url" : "https://www.fedex.com/OnlineLabel/login.do?labelUserCdDesc=ScoreBigIn&labelPasswordDesc=WhTJRv65Sz",
+                    "eticket_url" : null
+                }
+            ]
+        }
+    ]
 }
 ```
 
@@ -255,7 +281,7 @@ Result
 
 ```javascript
 {
-    "confirmation_number": "967980844"
+    "confirmation_number": "961322005"
 }
 ```
 
@@ -263,7 +289,9 @@ Result
 
 ```javascript
 {
-    // TODO: provide sample response
+    "type" : "Result",
+    "count" : 1,
+    "results" : ["Successfully rejected order number 961322005."]
 }
 ```
 
