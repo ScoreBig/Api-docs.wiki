@@ -225,6 +225,48 @@ Result
 
 ###Method: RejectOrder
 
+######Description
+
+Rejects the order, in case you can't fulfill it.
+
+######URI
+
+`/orders/reject`
+
+######HTTP Method
+
+`POST`
+
+######Returns
+
+Result
+
+######Parameters
+
+|Name|Type|Default|Required|Description|
+|---|---|---|---|---|
+|confirmation_number|string||Y|ScoreBig-issued confirmation number.|
+
+######Sample Request
+
+`POST` `http://api.developer.scorebig.com/1/orders/reject`
+
+`Content-Type: application/json; charset=utf-8`
+
+```javascript
+{
+    "confirmation_number": "967980844"
+}
+```
+
+######Sample Response
+
+```javascript
+{
+    // TODO: provide sample response
+}
+```
+
 ###Method: CreateAirbill
 
 ###Method: GetAirbill
