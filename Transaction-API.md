@@ -41,6 +41,30 @@ Our system will then HTTP POST to your system (Confirmation URL) with the follow
 
 In the event your system does not support synchronous transaction handling, we allow you to call the Fulfillment API to retrieve orders periodically and act on them if necessary.
 
+##Objects
+
+###Object: Order
+
+|Field|Type|Description|Value Constraints|
+|---|---|---|---|
+|confirmation_number|string|ScoreBig ID for this order.||
+|ticket_id|string|Your unique ID for this ticket.||
+|event_id|guid|ScoreBig event ID.||
+|event_name|string|Event name.||
+|event_date_time|datetime|Event local date/time.|mm/dd/yyyy hh:mm a|
+|venue|string|Venue name.||
+|section|string|||
+|row|string|||
+|seats|string|||
+|quantity|int||
+|price|decimal|Price per ticket||
+|status|string|The status of this order.|open, closed, or cancelled|
+|delivery_method|string|How the tickets will be delivered to the customer.|ship, email, willcall, custom|
+|ship_date|date|Expected ship date|mm/dd/yyyy|
+|tracking_number|string|Tracking number for ship orders.||
+|shipping_label_url|string|URL for the shipping label for ship orders||
+|eticket_url|array of string|URLs for downloading the eTicket for email orders||
+
 ##Methods
 
 ###Method: GetOrders
@@ -95,7 +119,12 @@ List of Order Objects
             "seats": "1-4",
             "price": 77,
             "notes": null,
-            "status": "open"
+            "status": "open",
+            "delivery_method": "none",
+            "ship_date": null,
+            "tracking_number": null,
+            "shipping_label_url": null,
+            "eticket_url": null        
         },
         {
             "confirmation_number": "967980844",
@@ -110,7 +139,12 @@ List of Order Objects
             "seats": "1-2",
             "price": 97,
             "notes": null,
-            "status": "open"
+            "status": "open",
+            "delivery_method": "none",
+            "ship_date": null,
+            "tracking_number": null,
+            "shipping_label_url": null,
+            "eticket_url": null        
         }
     ]
 }
@@ -165,7 +199,12 @@ Order Object
             "seats": "1-4",
             "price": 77,
             "notes": null,
-            "status": "open"
+            "status": "open",
+            "delivery_method": "none",
+            "ship_date": null,
+            "tracking_number": null,
+            "shipping_label_url": null,
+            "eticket_url": null        
         }
     ]
 }
