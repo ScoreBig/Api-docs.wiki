@@ -89,6 +89,7 @@ List of Order Objects
 
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
+|api_key|guid||Y|Your unique API key.|
 |confirmation_number|string||N|ScoreBig-issued confirmation number.|
 |status|string|open|N|Filter by order status.  Valid values are "open", "closed", "cancelled".|
 |query|string||N|Free-form search string.  Searches event name.|
@@ -173,6 +174,7 @@ Order Object
 
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
+|api_key|guid||Y|Your unique API key.|
 |confirmation_number|string||Y|ScoreBig-issued confirmation number.|
 
 ######Sample Request
@@ -232,6 +234,7 @@ Result, with Message and OrderResult
 
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
+|api_key|guid||Y|Your unique API key.|
 |confirmation_number|string||Y|ScoreBig-issued confirmation number.|
 |email|string|whatever is defined on your Account|N|If provided, an order notification will be sent.|
 |seats|string||Y|Comma-delimited list of seats.|
@@ -310,6 +313,7 @@ Result
 
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
+|api_key|guid||Y|Your unique API key.|
 |confirmation_number|string||Y|ScoreBig-issued confirmation number.|
 
 ######Sample Request
