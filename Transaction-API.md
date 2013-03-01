@@ -30,10 +30,10 @@ Our system will then HTTP POST to your system (Confirmation URL) with the follow
 
 ```javascript
 {
-    orderId: string, //Our order Id
-    ticketBlockId: string, //Your ticketblock id
+    order_id: string, //Our order Id
+    ticket_id: string, //Your ticketblock id
     success: boolean, //true if your confirmation was valid
-    trackingNumber: string //Airbill number if applicable
+    tracking_number: string //Airbill number if applicable
 }
 ```
 
@@ -64,6 +64,13 @@ In the event your system does not support synchronous transaction handling, we a
 |tracking_number|string|Tracking number for ship orders.||
 |shipping_label_url|string|URL for the shipping label for ship orders||
 |eticket_url|array of string|URLs for downloading the eTicket for email orders||
+
+###Object: ShippingLabel
+
+|Field|Type|Description|Value Constraints|
+|---|---|---|---|
+|tracking_number|string|Tracking number for ship orders.||
+|shipping_label_url|string|URL for the shipping label for ship orders||
 
 ##Methods
 
@@ -341,3 +348,45 @@ Result
 ###Method: CreateAirbill
 
 ###Method: GetAirbill
+
+######Description
+
+Returns shipping label information for the given order.
+
+######URI
+
+`/orders/:confirmation_number/airbill`
+
+######HTTP Method
+
+`GET`
+
+######Returns
+
+ShippingLabel Object
+
+######Parameters
+
+|Name|Type|Default|Required|Description|
+|---|---|---|---|---|
+|api_key|guid||Y|Your unique API key.|
+|confirmation_number|string||Y|ScoreBig-issued confirmation number.|
+
+######Sample Request
+
+`GET` `http://api.developer.scorebig.com/1/orders/577693309/airbill`
+
+######Sample Response
+
+```javascript
+{   
+    "type" : "ShippingLabelResult",
+    "count" : 1,
+    "results" : [{
+            "tracking_number" : "794866203161",
+            "shipping_label_url" : "https://www.fedex.com/OnlineLabel/login.do?labelUserCdDesc=ScoreBigIn&labelPasswordDesc=sCLhdkmpmp"
+        }
+    ]
+    
+}
+```
