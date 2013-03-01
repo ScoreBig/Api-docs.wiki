@@ -63,6 +63,7 @@ TicketBlock object
 
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
+|api_key|guid||Y|Your unique API key.|
 |ticket_id|string||Y|Your unique ID for this ticket.|
 
 ######Sample Request
@@ -126,6 +127,7 @@ Array of TicketBlock objects
 
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
+|api_key|guid||Y|Your unique API key.|
 |event_id|guid||Y|ScoreBig event ID.|
 
 ######Sample Request
@@ -237,6 +239,7 @@ TicketResult object
 
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
+|api_key|guid||Y|Your unique API key.|
 |ticket_id|string||Y|Your unique ID for this ticket.|
 |event_id|guid|||ScoreBig event ID.|
 |event_date_time|string||Y|Local event date time, in the format of MM-dd-yyyy hh:mm zz|
@@ -370,6 +373,7 @@ Array of TicketResult objects
 
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
+|api_key|guid||Y|Your unique API key.|
 |tickets|array of tickets||Y|Array of JSON objects representing each ticket request.|
 
 ######Sample Request
@@ -473,6 +477,7 @@ Result object
 
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
+|api_key|guid||Y|Your unique API key.|
 |ticket_id|string||Y|ticket_id to be deleted.|
 
 ######Sample Request
@@ -511,6 +516,7 @@ Result object.
 
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
+|api_key|guid||Y|Your unique API key.|
 |ticket_id|array of string||Y|list of ticket_ids to be deleted.|
 
 ######Sample Request
