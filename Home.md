@@ -2,6 +2,15 @@
 
 The ScoreBig API is a simple REST web service interface with lightweight JSON-formatted responses, providing you the capability to use many of the functions and data of ScoreBig's platform. This document provides comprehensive information for developers to easily and quickly create applications based on ScoreBig's functionality. Anyone can use the API free of charge by simply signing up for access, and it's easy. Read on to find out more...
 
+#Available APIs
+
+- [Category API](https://github.com/ScoreBig/Api-docs/wiki/Category-API)
+- [City API](https://github.com/ScoreBig/Api-docs/wiki/City-API)
+- [Event API](https://github.com/ScoreBig/Api-docs/wiki/Event-API)
+- [Performer API](https://github.com/ScoreBig/Api-docs/wiki/Performer-API)
+
+
+
 #Before You Begin
 
 Sound great so far? Here's what you need to start using the ScoreBig API:
