@@ -99,15 +99,7 @@ Returns all open orders (by default)
 
 ######URI
 
-`/orders`
-
-######HTTP Method
-
-`GET`
-
-######Returns
-
-List of Order Objects
+`GET` `/orders`
 
 ######Parameters
 
@@ -144,12 +136,7 @@ List of Order Objects
             "seats": "1-4",
             "price": 77,
             "notes": null,
-            "status": "open",
-            "delivery_method": "none",
-            "ship_date": null,
-            "tracking_number": null,
-            "shipping_label_url": null,
-            "eticket_url": null        
+            "status": "open"
         },
         {
             "confirmation_number": "967980844",
@@ -164,12 +151,7 @@ List of Order Objects
             "seats": "1-2",
             "price": 97,
             "notes": null,
-            "status": "open",
-            "delivery_method": "none",
-            "ship_date": null,
-            "tracking_number": null,
-            "shipping_label_url": null,
-            "eticket_url": null        
+            "status": "open"
         }
     ]
 }
@@ -184,15 +166,7 @@ Returns single order identified by confirmation_number
 
 ######URI
 
-`/orders/:confirmation_number`
-
-######HTTP Method
-
-`GET`
-
-######Returns
-
-Order Object
+`GET` `/orders/:confirmation_number`
 
 ######Parameters
 
@@ -225,12 +199,7 @@ Order Object
             "seats": "1-4",
             "price": 77,
             "notes": null,
-            "status": "open",
-            "delivery_method": "none",
-            "ship_date": null,
-            "tracking_number": null,
-            "shipping_label_url": null,
-            "eticket_url": null        
+            "status": "open"
         }
     ]
 }
@@ -240,19 +209,11 @@ Order Object
 
 ######Description
 
-Confirms the order
+Confirms the order, and returns a Result with Message and OrderResult
 
 ######URI
 
-`/orders/{confirmation_number}/confirm`
-
-######HTTP Method
-
-`POST`
-
-######Returns
-
-Result, with Message and OrderResult
+`POST` `/orders/:confirmation_number/confirm`
 
 ######Parameters
 
@@ -319,19 +280,11 @@ Result, with Message and OrderResult
 
 ######Description
 
-Rejects the order, in case you can't fulfill it.
+Rejects the order, in case you can't fulfill it.  Returns a Result with message.
 
 ######URI
 
-`/orders/{confirmation_number}/reject`
-
-######HTTP Method
-
-`POST`
-
-######Returns
-
-Result
+`POST` `/orders/:confirmation_number/reject`
 
 ######Parameters
 
@@ -372,15 +325,7 @@ Returns shipping label information for the given order.
 
 ######URI
 
-`/orders/:confirmation_number/airbill`
-
-######HTTP Method
-
-`GET`
-
-######Returns
-
-ShippingLabel Object
+`GET` `/orders/:confirmation_number/airbill`
 
 ######Parameters
 
