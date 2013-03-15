@@ -59,18 +59,35 @@ In the event your system does not support synchronous transaction handling, we a
 |quantity|int||
 |price|decimal|Price per ticket||
 |status|string|The status of this order.|open, closed, or cancelled|
-|delivery_method|string|How the tickets will be delivered to the customer.|ship, email, willcall, custom|
-|ship_date|date|Expected ship date|mm/dd/yyyy|
-|tracking_number|string|Tracking number for ship orders.||
-|shipping_label_url|string|URL for the shipping label for ship orders||
-|eticket_url|array of string|URLs for downloading the eTicket for email orders||
+|delivery_info|deliveryinfo|See Object: DeliveryInfo||
 
-###Object: ShippingLabel
+###Object: DeliveryInfo
+
+|Field|Type|Description|Value Constraints|
+|---|---|---|---|
+|confirmation_number|string|ScoreBig ID for this order.||
+|delivery_method|string|How the tickets will be delivered to the customer.|none, ship, email, willcall|
+|delivery_date|date|Expected delivery date of the tickets.||
+|airbill|airbill|See Object: Airbill||
+|e_tickets|array of etickets|See Object: ETicket||
+
+
+###Object: Airbill
 
 |Field|Type|Description|Value Constraints|
 |---|---|---|---|
 |tracking_number|string|Tracking number for ship orders.||
+|tracking_url|string|URL for tracking the status of the shipment.||
 |shipping_label_url|string|URL for the shipping label for ship orders||
+
+###Object: ETicket
+
+|Field|Type|Description|Value Constraints|
+|---|---|---|---|
+|section|string|Section for this ETicket.||
+|row|string|Row for this ETicket.||
+|seat|string|Seat for this ETicket.||
+|download_url|string|URL for downloading the PDF.||
 
 ##Methods
 
