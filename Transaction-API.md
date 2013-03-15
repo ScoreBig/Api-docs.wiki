@@ -227,7 +227,7 @@ Confirms the order
 
 ######URI
 
-`/orders/confirm`
+`/orders/{confirmation_number}/confirm`
 
 ######HTTP Method
 
@@ -247,11 +247,11 @@ Result, with Message and OrderResult
 |seats|string||Y|Comma-delimited list of seats.|
 |ship_now|bool||Y|Indicates if all tickets are ready to ship.|
 |ship_date|string||N|Required if ship_now is false. Indicates when tickets will be ready to ship.|
-|ticket_file|string||N|If ship_now is true, you can specify the eTickets in this field, otherwise an airbill will be generated|
+|files|array of UploadETicketForOrderRequest||N|If ship_now is true, you can specify the eTickets in this field, otherwise an airbill will be generated|
 
 ######Sample Request
 
-`POST` `http://api.developer.scorebig.com/1/orders/confirm`
+`POST` `http://api.developer.scorebig.com/1/orders/967980844/confirm`
 
 `Content-Type: application/json; charset=utf-8`
 
@@ -306,7 +306,7 @@ Rejects the order, in case you can't fulfill it.
 
 ######URI
 
-`/orders/reject`
+`/orders/{confirmation_number}/reject`
 
 ######HTTP Method
 
@@ -325,7 +325,7 @@ Result
 
 ######Sample Request
 
-`POST` `http://api.developer.scorebig.com/1/orders/reject`
+`POST` `http://api.developer.scorebig.com/1/orders/961322005/reject`
 
 `Content-Type: application/json; charset=utf-8`
 
