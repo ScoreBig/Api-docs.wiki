@@ -114,7 +114,7 @@ Returns all open orders (by default)
 
 ######Sample Request
 
-`GET` `http://api.developer.scorebig.com/1/orders`
+`GET` `http://api.developer.scorebig.com/1/orders?api_key=12345`
 
 ######Sample Response
 
@@ -177,7 +177,7 @@ Returns single order identified by confirmation_number
 
 ######Sample Request
 
-`GET` `http://api.developer.scorebig.com/1/orders/577693309`
+`GET` `http://api.developer.scorebig.com/1/orders/577693309?api_key=12345`
 
 ######Sample Response
 
@@ -235,7 +235,7 @@ Confirms the order, and returns a Result with Message and OrderResult
 
 ```javascript
 {
-    "confirmation_number": "967980844",
+    "api_key": "12345",
     "seats": "1,2",
     "ship_now": true
 }
@@ -301,7 +301,7 @@ Rejects the order, in case you can't fulfill it.  Returns a Result with message.
 
 ```javascript
 {
-    "confirmation_number": "961322005"
+    "api_key": "12345"
 }
 ```
 
@@ -332,11 +332,11 @@ Returns shipping label information for the given order.
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
 |api_key|guid||Y|Your unique API key.|
-|confirmation_number|string||Y|ScoreBig-issued confirmation number.|
+|confirmation_number|string||Y|ScoreBig ID for this order.|
 
 ######Sample Request
 
-`GET` `http://api.developer.scorebig.com/1/orders/577693309/airbill`
+`GET` `http://api.developer.scorebig.com/1/orders/577693309/airbill?api_key=12345`
 
 ######Sample Response
 
