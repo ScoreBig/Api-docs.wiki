@@ -135,7 +135,6 @@ Returns all open orders (by default)
             "quantity": 4,
             "seats": "1-4",
             "price": 77,
-            "notes": null,
             "status": "open"
         },
         {
@@ -150,7 +149,6 @@ Returns all open orders (by default)
             "quantity": 2,
             "seats": "1-2",
             "price": 97,
-            "notes": null,
             "status": "open"
         }
     ]
@@ -198,7 +196,6 @@ Returns single order identified by confirmation_number
             "quantity": 4,
             "seats": "1-4",
             "price": 77,
-            "notes": null,
             "status": "open"
         }
     ]
@@ -261,13 +258,18 @@ Confirms the order, and returns a Result with Message and OrderResult
                     "quantity" : 2,
                     "seats" : "1,2",
                     "price" : 97.00,
-                    "notes" : null,
                     "status" : "closed",
-                    "delivery_method" : "Ship",
-                    "ship_date" : "2/28/2013",
-                    "tracking_number" : "794866478614",
-                    "shipping_label_url" : "https://www.fedex.com/OnlineLabel/login.do?labelUserCdDesc=ScoreBigIn&labelPasswordDesc=WhTJRv65Sz",
-                    "eticket_url" : null
+                    "delivery_info" : {
+                        "confirmation_number" : "498354397",
+                        "delivery_method" : "ship",
+                        "delivery_date" : "3/15/2013",
+                        "airbill" : {
+                            "tracking_number" : "799296771899",
+                            "tracking_url" : "<some fedex url>",
+                            "shipping_label_url" : "<some fedex url>"
+                        },
+                        "e_tickets" : []
+                    }
                 }
             ]
         }
@@ -321,7 +323,7 @@ Rejects the order, in case you can't fulfill it.  Returns a Result with message.
 
 ######Description
 
-Returns shipping label information for the given order.
+Returns an AirbillResult object for the given order.
 
 ######URI
 
@@ -342,13 +344,13 @@ Returns shipping label information for the given order.
 
 ```javascript
 {   
-    "type" : "ShippingLabelResult",
+    "type" : "AirbillResult",
     "count" : 1,
     "results" : [{
             "tracking_number" : "794866203161",
-            "shipping_label_url" : "https://www.fedex.com/OnlineLabel/login.do?labelUserCdDesc=ScoreBigIn&labelPasswordDesc=sCLhdkmpmp"
+            "tracking_url" : "<some fedex url>",
+            "shipping_label_url" : "<some fedex url>"
         }
-    ]
-    
+    ]    
 }
 ```
