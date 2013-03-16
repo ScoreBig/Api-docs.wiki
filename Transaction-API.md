@@ -61,15 +61,15 @@ In the event your system does not support synchronous transaction handling, we a
 |status|string|The status of this order.|open, closed, or cancelled|
 |delivery_info|deliveryinfo|See Object: DeliveryInfo||
 
-###Object: DeliveryInfo
+###Object: Delivery
 
 |Field|Type|Description|Value Constraints|
 |---|---|---|---|
 |confirmation_number|string|ScoreBig ID for this order.||
 |delivery_method|string|How the tickets will be delivered to the customer.|none, ship, email, willcall|
 |delivery_date|date|Expected delivery date of the tickets.||
-|airbill|airbill|See Object: Airbill||
-|e_tickets|array of etickets|See Object: ETicket||
+|airbill|object:airbill|See Object: Airbill||
+|e_tickets|array of object:eticket|See Object: ETicket||
 
 
 ###Object: Airbill
@@ -316,6 +316,94 @@ Rejects the order, in case you can't fulfill it.  Returns a Result with message.
     "results" : ["Successfully rejected order number 961322005."]
 }
 ```
+
+###Method: GetDeliveryInfo
+
+######Description
+
+Returns the delivery info for the given order
+
+######URI
+
+`GET` `/orders/:confirmation_number/delivery`
+
+######Parameters
+
+|Name|Type|Default|Required|Description|
+|---|---|---|---|---|
+|api_key|guid||Y|Your unique API key.|
+|confirmation_number|string||Y|ScoreBig ID for this order.|
+
+######Sample Request
+
+`GET` `http://api.developer.scorebig.com/1/orders/577693309/delivery?api_key=12345`
+
+######Sample Response
+
+```javascript
+{
+    "type": "DeliveryResult",
+    "count": 1,
+    "results": [
+        {
+            "confirmation_number": "577693309",
+            "delivery_method": "ship",
+            "delivery_date": "3/15/2013",
+            "airbill": {
+                "tracking_number": "799296771899",
+                "tracking_url": "<some fedex url>",
+                "shipping_label_url": "<some fedex url>"
+            },
+            "e_tickets": [ ]
+        }
+    ]
+}
+```
+
+###Method: GetETickets
+
+######Description
+
+Returns an array of ETicket objects for the given order.
+
+######URI
+
+`GET` `/orders/:confirmation_number/etickets`
+
+######Parameters
+
+|Name|Type|Default|Required|Description|
+|---|---|---|---|---|
+|api_key|guid||Y|Your unique API key.|
+|confirmation_number|string||Y|ScoreBig ID for this order.|
+
+######Sample Request
+
+`GET` `http://api.developer.scorebig.com/1/orders/577693309/etickets?api_key=12345`
+
+######Sample Response
+
+```javascript
+{   
+    "type" : "ETicketResult",
+    "count" : 2,
+    "results" : [
+        {
+            "section" : "301",
+            "row" : "16",
+            "seats" : "5",
+            "download_url" : "<some download url>"
+        },
+        {
+            "section" : "301",
+            "row" : "16",
+            "seats" : "6",
+            "download_url" : "<some download url>"
+        }
+    ]    
+}
+```
+
 
 ###Method: CreateAirbill
 
