@@ -49,15 +49,7 @@ Returns TicketBlock identified by ticket_id
 
 ######URI
 
-`/tickets/:ticket_id`
-
-######HTTP Method
-
-`GET`
-
-######Returns
-
-TicketBlock object
+`GET` `/tickets/:ticket_id`
 
 ######Parameters
 
@@ -108,20 +100,11 @@ TicketBlock object
 
 ######Description
 
-Gets your inventory for specific Event
+Returns an array of TicketBlock objects for specific Event
 
 ######URI
 
-`/tickets/?event_id=:event_id`
-
-
-######HTTP Method
-
-`GET`
-
-######Returns
-
-Array of TicketBlock objects
+`GET` `/tickets/?event_id=:event_id`
 
 ######Parameters
 
@@ -225,15 +208,7 @@ If the ticket already exists, then only the fields that were passed in the reque
 
 ######URI
 
-`/tickets/:ticket_id`
-
-######HTTP Method
-
-`PUT`
-
-######Returns
-
-TicketResult object
+`PUT` `/tickets/:ticket_id`
 
 ######Parameters
 
@@ -359,15 +334,7 @@ Bulk inserts or updates ticket blocks.
 
 ######URI
 
-`/tickets`
-
-######HTTP Method
-
-`POST`
-
-######Returns
-
-Array of TicketResult objects
+`POST` `/tickets`
 
 ######Parameters
 
@@ -463,15 +430,7 @@ Deletes the TicketBlock identified by ticket_id.
 
 ######URI
 
-`/tickets/:ticket_id`
-
-######HTTP Method
-
-`DELETE`
-
-######Return
-
-Result object
+`DELETE` `/tickets/:ticket_id`
 
 ######Parameters
 
@@ -502,15 +461,7 @@ Deletes TicketBlocks identified by the list of ticket_ids.
 
 ######URI
 
-`/tickets/delete`
-
-######HTTP Method
-
-`POST`
-
-######Returns
-
-Result object.
+`POST` `/tickets/delete`
 
 ######Parameters
 
