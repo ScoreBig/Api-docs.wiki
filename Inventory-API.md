@@ -482,7 +482,7 @@ Result object
 
 ######Sample Request
 
-`DELETE` `http://api.developer.scorebig.com/1/tickets/222?api_key=12345`
+`DELETE` `http://api.developer.scorebig.com/1/tickets/222?api_key=abcde`
 
 ######Sample Response
 
