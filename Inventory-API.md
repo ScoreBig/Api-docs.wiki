@@ -1,3 +1,5 @@
+##(THIS API IS IN DEVELOPMENT...)
+
 ##Overview
 
 The Inventory API allows partners to manage inventory on ScoreBig.com in real-time.
