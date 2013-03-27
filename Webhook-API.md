@@ -1,4 +1,4 @@
-##(THIS API IS IN DEVELOPMENT)
+##(THIS API IS IN DEVELOPMENT...)
 
 #Synchronous Order System
 
