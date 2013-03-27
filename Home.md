@@ -10,9 +10,9 @@ The ScoreBig API is a simple REST web service interface with lightweight JSON-fo
 - [Performer API](https://github.com/ScoreBig/Api-docs/wiki/Performer-API)
 
 #APIs In Development
-- [Inventory API](https://github.com/ScoreBig/Api-docs/wiki/Inventory-API-(in-development))
-- [Fulfillment API](https://github.com/ScoreBig/Api-docs/wiki/Fulfillment-API-(in-development))
-- [Webhook API](https://github.com/ScoreBig/Api-docs/wiki/Webhook-API-(in-development))
+- [Inventory API](https://github.com/ScoreBig/Api-docs/wiki/Inventory-API)
+- [Fulfillment API](https://github.com/ScoreBig/Api-docs/wiki/Fulfillment-API)
+- [Webhook API](https://github.com/ScoreBig/Api-docs/wiki/Webhook-API)
 
 
 #Before You Begin
