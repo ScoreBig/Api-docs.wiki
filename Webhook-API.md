@@ -1,3 +1,5 @@
+#(THIS API IS IN DEVELOPMENT)
+
 #Synchronous Order System
 
 When a user completed a transaction, we will POST to a url of your choice (Order URL) with
