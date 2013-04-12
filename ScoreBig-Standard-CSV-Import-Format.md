@@ -4,14 +4,6 @@ For our partners using the Extranet for managing inventory, we support 2 CSV for
 
 # ScoreBig Standard Format
 
-**Event Matching**
-
-Our system will attempt to match your tickets to our events based on the venue, date/time, and event name.
-
-**Odd/Even Seating**
-
-Our system will determine odd/even seats based on start seat, end seat, and quantity.
-
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
 |Event Name|string||Y|The name of the Event|
@@ -28,3 +20,12 @@ Our system will determine odd/even seats based on start seat, end seat, and quan
 |Delivery Method|string|ship|N|Delivery method (choose from "ship", "email", "will call")|
 |Delivery Cutoff Hours|int|0|N|Hours before event to take tickets off sale|
 
+###NOTES###
+
+####Event Matching####
+
+Our system will attempt to match your tickets to our events based on the venue, date/time, and event name.
+
+####Odd/Even Seating####
+
+Our system will determine odd/even seats based on start seat, end seat, and quantity.
