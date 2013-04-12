@@ -2,8 +2,8 @@
 |---|---|---|---|---|
 |Event Name|string||Y|The name of the Event|
 |Venue Name|string||Y|The name of the Venue|
-|Date|date||Y|The date of the Event|
-|Time|date||Y|The local time of the Event|
+|Date|date||Y|The date of the Event (mm/dd/yyyy)|
+|Time|date||Y|The local time of the Event (hh:mm am)|
 |Section|string||Y|The section|
 |Row|string||Y|The row|
 |Seat Start|string||Y|The first seat in this block|
