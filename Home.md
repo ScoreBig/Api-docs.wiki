@@ -37,9 +37,12 @@ The current API Version is 1. The Version number will always be incremented in w
 
 #Entry Point
 
+###Production
 The current version of the ScoreBig API is available at: http://api.scorebig.com/1.
 
+###Developer Sandbox
 A developer sandbox is also available and its use is highly recommended: http://api.developer.scorebig.com/1
+
 
 #Authentication
 
