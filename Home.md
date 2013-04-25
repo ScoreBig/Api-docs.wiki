@@ -39,7 +39,7 @@ The current API Version is 1. The Version number will always be incremented in w
 
 The current version of the ScoreBig API is available at: http://api.scorebig.com/1.  Depending on the resource you are accessing, you may be required to access our SSL end point at https://api.scorebig.com/1.
 
-A developer sandbox is also available and its use is highly recommended: http://developer.api.scorebig.com/1 and https://developer.api.scorebig.com/1
+A developer sandbox is also available and its use is highly recommended: http://api.developer.scorebig.com/1
 
 #Authentication
 
@@ -61,7 +61,7 @@ The ScoreBig API uses a RESTful calling style that works with standard HTTP call
 
 In a RESTful API, each resource or collection of resources is identified by a unique URL, such as:
 
-    http://developer.api.scorebig.com/1/events
+    http://api.developer.scorebig.com/1/events
 
 It's a bit more complicated than that, however, since every request you make needs to have your API key supplied. Think of this as your user id and password. Since RESTful web services are generally stateless, you need to supply those credentials in every request.
 
@@ -69,11 +69,11 @@ In addition, you must specify which version of the API you'd like to call. As me
 
 So the basic format for any URL to call the ScoreBig API is as follows:
 
-    http://developer.api.scorebig.com/{apiVersion}/{pathToResource}?api_key={:api_key}
+    http://api.developer.scorebig.com/{apiVersion}/{pathToResource}?api_key={:api_key}
 
 A full example of an API call would be the following:
 
-    http://developer.api.scorebig.com/1/events?api_key=0FFA1519-22D6-454E-B2FA-9D9F017D522E
+    http://api.developer.scorebig.com/1/events?api_key=0FFA1519-22D6-454E-B2FA-9D9F017D522E
 
 URLs for specific API calls are discussed in more detail in the sections that follow.
 
