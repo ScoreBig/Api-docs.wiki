@@ -22,6 +22,7 @@ Events are the atomic building blocks of ScoreBig.  Events can be searched and f
 |time_zone|string|The timezone name for the event.||no|
 |venue_id|guid|Id of the venue for this event.||no|
 |venue|string|Name of the venue for this event.||no|
+|image_url|string|URL for the image associated with this event.||yes|
 |deal_rating|int|Determines the level of savings for this event.|0 = Event is out of stock, 1 = Big savings, 2 = Bigger savings, 3 = Biggest savings|no|
 |deal_rating_percentage|int|The overall percentage savings for this event.|Returned values are 10, 25, or 50 percent for Big, Bigger, and Biggest savings respectively|no|
 |performer_Id|guid|The id of the primary performer for this event.||no|
