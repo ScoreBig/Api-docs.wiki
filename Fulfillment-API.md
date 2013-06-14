@@ -75,6 +75,10 @@ Returns all open orders (by default)
 |query|string||N|Free-form search string.  Searches event name.|
 |from|string||N|Filter by event dates starting from...|
 |to|string||N|Filter by event dates ending on...|
+|page|int|1|N|current page of results|
+|max_results|int|50|N|max results per page|
+|sort_by|string|order_date|N|property to sort by. Value values are "event_name", "event_date", "status", "order_date"|
+|sort_order|string|asc|N|sort direction ("asc" or "desc")|
 
 ######Sample Request
 
