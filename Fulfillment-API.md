@@ -1,5 +1,3 @@
-##(THIS API IS IN DEVELOPMENT...)
-
 #Fulfillment API
 
 The Fulfillment API will allow you to query for pending orders (as well as closed orders), and confirm the orders with the appropriate delivery information.
@@ -12,6 +10,7 @@ The Fulfillment API will allow you to query for pending orders (as well as close
 |Field|Type|Description|Value Constraints|
 |---|---|---|---|
 |confirmation_number|string|ScoreBig ID for this order.||
+|order_date_utc|datetime|UTC date/time when order was created.|mm/dd/yyyy hh:mm a|
 |ticket_id|string|Your unique ID for this ticket.||
 |event_id|guid|ScoreBig event ID.||
 |event_name|string|Event name.||
@@ -93,6 +92,7 @@ Returns all open orders (by default)
     "results": [
         {
             "confirmation_number": "577693309",
+            "order_date_utc": "6/9/2013 4:21:56 PM",
             "ticket_id": null,
             "event_id": "00000000-0000-0000-0000-000000000002",
             "event_name": "San Jose Sharks at LA Kings",
@@ -107,6 +107,7 @@ Returns all open orders (by default)
         },
         {
             "confirmation_number": "967980844",
+            "order_date_utc": "6/9/2013 4:21:56 PM",
             "ticket_id": null,
             "event_id": "00000000-0000-0000-0000-000000000005",
             "event_name": "Los Angeles Lakers vs. Los Angeles Clippers",
@@ -154,6 +155,7 @@ Returns single order identified by confirmation_number
     "results": [
         {
             "confirmation_number": "577693309",
+            "order_date_utc": "6/9/2013 4:21:56 PM",
             "ticket_id": null,
             "event_id": "00000000-0000-0000-0000-000000000002",
             "event_name": "San Jose Sharks at LA Kings",
@@ -216,6 +218,7 @@ Confirms the order, and returns a Result with Message and OrderResult
             "message" : "Successfully confirmed order.",
             "data" : [{
                     "confirmation_number" : "967980844",
+                    "order_date_utc": "6/9/2013 4:21:56 PM",
                     "ticket_id" : null,
                     "event_id" : "00000000-0000-0000-0000-000000000005",
                     "event_name" : "Lakers vs. Clippers",
@@ -373,7 +376,7 @@ Returns an array of ETicket objects for the given order.
 ```
 
 
-###Method: CreateAirbill
+###Method: CreateAirbill (in development)
 
 ###Method: GetAirbill
 
