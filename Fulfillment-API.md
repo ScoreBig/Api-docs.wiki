@@ -70,7 +70,7 @@ Returns all open orders (by default)
 |---|---|---|---|---|
 |api_key|guid||Y|Your unique API key.|
 |confirmation_number|string||N|ScoreBig-issued confirmation number.|
-|status|string|open|N|Filter by order status.  Valid values are "open", "closed", "cancelled".|
+|status|string|open|N|Filter by order status.  Valid values are "open", "closed", "cancelled", "all".|
 |query|string||N|Free-form search string.  Searches event name.|
 |from|string||N|Filter by event dates starting from...|
 |to|string||N|Filter by event dates ending on...|
