@@ -22,9 +22,9 @@ The Fulfillment API will allow you to query for pending orders (as well as close
 |quantity|int||
 |price|decimal|Price per ticket||
 |status|string|The status of this order.|open, closed, or cancelled|
-|delivery_info|deliveryinfo|See Object: DeliveryInfo||
+|delivery_info|object:deliveryinfo|See Object: DeliveryInfo||
 
-###Object: Delivery
+###Object: DeliveryInfo
 
 |Field|Type|Description|Value Constraints|
 |---|---|---|---|
@@ -50,7 +50,7 @@ The Fulfillment API will allow you to query for pending orders (as well as close
 |section|string|Section for this ETicket.||
 |row|string|Row for this ETicket.||
 |seat|string|Seat for this ETicket.||
-|download_url|string|URL for downloading the PDF.||
+|download_url|string|URL for downloading the processed PDF from ScoreBig.||
 
 ##Methods
 
@@ -194,7 +194,92 @@ Confirms the order, and returns a Result with Message and OrderResult
 |ship_date|string||N|Required if ship_now is false. Indicates when tickets will be ready to ship.|
 |files|array of UploadETicketForOrderRequest||N|If ship_now is true, you can specify the eTickets in this field, otherwise an airbill will be generated|
 
-######Sample Request
+|Name|Type|Default|Required|Description|
+|---|---|---|---|---|
+|seats|string||Y|Comma-delimited list of seats represented in the PDF file.|
+|file_content|string||Y|Base64-encoded string representation of the PDF file.|
+
+
+######Sample Request (eTicket delivery method)
+
+`POST` `http://api.developer.scorebig.com/1/orders/967980844/confirm`
+
+`Content-Type: application/json; charset=utf-8`
+
+```javascript
+{
+    "api_key": "12345",
+    "seats": "1,2,3",
+    "ship_now": true,
+    "files": [
+        {
+            "seats": "1",
+            "file_content": <base64-encoded string>
+        },
+        {
+            "seats": "2,3",
+            "file_content": <base64-encoded string>
+        }
+    ]
+}
+```
+
+######Sample Response (eTicket delivery method)
+
+```javascript
+{
+    "type" : "Result",
+    "count" : 1,
+    "results" : [{
+            "message" : "Successfully confirmed order.",
+            "data" : [{
+                    "confirmation_number" : "967980844",
+                    "order_date_utc": "6/9/2013 4:21:56 PM",
+                    "ticket_id" : null,
+                    "event_id" : "00000000-0000-0000-0000-000000000005",
+                    "event_name" : "Lakers vs. Clippers",
+                    "event_date_time" : "1/2/2020 8:00:00 AM",
+                    "venue" : "Staples Center",
+                    "section" : "8",
+                    "row" : "10",
+                    "quantity" : 3,
+                    "seats" : "1,2,3",
+                    "price" : 97.00,
+                    "status" : "closed",
+                    "delivery_info" : {
+                        "confirmation_number" : "967980844",
+                        "delivery_method" : "email",
+                        "delivery_date" : null,
+                        "airbill" : null,
+                        "e_tickets" : [
+                            {
+                                "section": "8",
+                                "row": "10",
+                                "seat": "1",
+                                "download_url": "<some download url>"
+                            },
+                            {
+                                "section": "8",
+                                "row": "10",
+                                "seat": "2",
+                                "download_url": "<some download url>"
+                            },
+                            {
+                                "section": "8",
+                                "row": "10",
+                                "seat": "3",
+                                "download_url": "<some download url>"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}
+```
+
+######Sample Request (ship delivery method)
 
 `POST` `http://api.developer.scorebig.com/1/orders/967980844/confirm`
 
@@ -204,11 +289,12 @@ Confirms the order, and returns a Result with Message and OrderResult
 {
     "api_key": "12345",
     "seats": "1,2",
-    "ship_now": true
+    "ship_now": true,
+    "files": null
 }
 ```
 
-######Sample Response
+######Sample Response (ship delivery method)
 
 ```javascript
 {
@@ -231,7 +317,7 @@ Confirms the order, and returns a Result with Message and OrderResult
                     "price" : 97.00,
                     "status" : "closed",
                     "delivery_info" : {
-                        "confirmation_number" : "498354397",
+                        "confirmation_number" : "967980844",
                         "delivery_method" : "ship",
                         "delivery_date" : "3/15/2013",
                         "airbill" : {
