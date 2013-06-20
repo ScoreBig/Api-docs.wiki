@@ -76,7 +76,7 @@ Returns all open orders (by default)
 |to|string||N|Filter by event dates ending on...|
 |page|int|1|N|current page of results|
 |max_results|int|50|N|max results per page|
-|sort_by|string|order_date|N|property to sort by. Value values are "event_name", "event_date", "status", "order_date"|
+|sort_by|string|order_date|N|property to sort by. Valid values are "event_name", "event_date", "status", "order_date"|
 |sort_order|string|asc|N|sort direction ("asc" or "desc")|
 
 ######Sample Request
@@ -192,12 +192,15 @@ Confirms the order, and returns a Result with Message and OrderResult
 |seats|string||Y|Comma-delimited list of seats.|
 |ship_now|bool||Y|Indicates if all tickets are ready to ship.|
 |ship_date|string||N|Required if ship_now is false. Indicates when tickets will be ready to ship.|
-|files|array of UploadETicketForOrderRequest||N|If ship_now is true, you can specify the eTickets in this field, otherwise an airbill will be generated|
+|files|array of UploadETicket(see below)||N|If ship_now is true, you can specify the eTickets in this field, otherwise an airbill will be generated|
 
+
+#####UploadETicket
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
 |seats|string||Y|Comma-delimited list of seats represented in the PDF file.|
-|file_content|string||Y|Base64-encoded string representation of the PDF file.|
+|file_content|string||Y|Base64-encoded string representation of the PDF file. This can contain multiple pages.|
+
 
 
 ######Sample Request (eTicket delivery method)
