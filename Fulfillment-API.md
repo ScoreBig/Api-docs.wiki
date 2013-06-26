@@ -29,7 +29,7 @@ The Fulfillment API will allow you to query for pending orders (as well as close
 |Field|Type|Description|Value Constraints|
 |---|---|---|---|
 |confirmation_number|string|ScoreBig ID for this order.||
-|delivery_method|string|How the tickets will be delivered to the customer.|none, ship, email, willcall|
+|delivery_method|string|How the tickets will be delivered to the customer.|none, ship, email|
 |delivery_date|date|Expected delivery date of the tickets.||
 |airbill|object:airbill|See Object: Airbill||
 |e_tickets|array of object:eticket|See Object: ETicket||
