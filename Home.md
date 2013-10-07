@@ -4,10 +4,13 @@ The ScoreBig API is a simple REST web service interface with lightweight JSON-fo
 
 #Available APIs
 
+### API Feeds (read-only)
 * [Category API](https://github.com/ScoreBig/Api-docs/wiki/Category-API)
 * [City API](https://github.com/ScoreBig/Api-docs/wiki/City-API)
 * [Event API](https://github.com/ScoreBig/Api-docs/wiki/Event-API)
 * [Performer API](https://github.com/ScoreBig/Api-docs/wiki/Performer-API)
+
+### Broker APIs (transactional)
 * [Inventory API](https://github.com/ScoreBig/Api-docs/wiki/Inventory-API)
 * [Fulfillment API](https://github.com/ScoreBig/Api-docs/wiki/Fulfillment-API)
 
@@ -40,8 +43,11 @@ The current API Version is 1. The Version number will always be incremented in w
 ###Production
 The current version of the ScoreBig API is available at: http://api.scorebig.com/1.
 
+HINT: if you are an affiliate, be sure that you connect directly to our production API.
+
 ###Developer Sandbox
-A developer sandbox is also available and its use is highly recommended: http://api.developer.scorebig.com/1
+A developer sandbox is also available for brokers developing against our Inventory and Fulfillemnt APIs: http://api.developer.scorebig.com/1
+
 
 
 #Authentication
