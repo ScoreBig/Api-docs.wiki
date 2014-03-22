@@ -190,9 +190,11 @@ Confirms the order, and returns a Result with Message and OrderResult
 |confirmation_number|string||Y|ScoreBig-issued confirmation number.|
 |email|string|whatever is defined on your Account|N|If provided, an order notification will be sent.|
 |seats|string||Y|Comma-delimited list of seats.|
+|delivery_method|string||N|Value values are "ship", "email" or NULL.|
 |ship_now|bool||Y|Indicates if all tickets are ready to ship.|
-|ship_date|string||N|Required if ship_now is false. Indicates when tickets will be ready to ship.|
-|files|array of UploadETicket(see below)||N|If ship_now is true, you can specify the eTickets in this field, otherwise an airbill will be generated|
+|ship_date|string||N|Required if delivery_method is “ship” and ship_now is false. Indicates when tickets will be ready to ship.|
+|files|array of UploadETicket(see below)||N|If delivery_method is “email” AND ship_now is true, you can specify the eTickets in this field, otherwise an airbill will be generated|
+|in_hand_date|string||N|Required if delivery_method is “email” and files array is empty.|
 
 
 #####UploadETicket
@@ -282,6 +284,57 @@ Confirms the order, and returns a Result with Message and OrderResult
 }
 ```
 
+######Sample Request (eTicket delivery method without eTickets attached)
+
+`POST` `http://api.developer.scorebig.com/1/orders/967980844/confirm`
+
+`Content-Type: application/json; charset=utf-8`
+
+```javascript
+{
+    "api_key": "12345",
+    "seats": "1,2,3",
+    "delivery_method": "email",
+    "in_hand_date": "6/1/14"
+}
+```
+
+######Sample Response (eTicket delivery method without eTickets attached)
+
+```javascript
+{
+    "type" : "Result",
+    "count" : 1,
+    "results" : [{
+            "message" : "Successfully confirmed order.",
+            "data" : [{
+                    "confirmation_number" : "967980844",
+                    "order_date_utc": "6/9/2013 4:21:56 PM",
+                    "ticket_id" : null,
+                    "event_id" : "00000000-0000-0000-0000-000000000005",
+                    "event_name" : "Lakers vs. Clippers",
+                    "event_date_time" : "1/2/2020 8:00:00 AM",
+                    "venue" : "Staples Center",
+                    "section" : "8",
+                    "row" : "10",
+                    "quantity" : 3,
+                    "seats" : "1,2,3",
+                    "price" : 97.00,
+                    "status" : "closed",
+                    "delivery_info" : {
+                        "confirmation_number" : "967980844",
+                        "delivery_method" : "email",
+                        "delivery_date" : null,
+                        "airbill" : null,
+                        "e_tickets" : []
+                    }
+                }
+            ]
+        }
+    ]
+}
+```
+
 ######Sample Request (ship delivery method)
 
 `POST` `http://api.developer.scorebig.com/1/orders/967980844/confirm`
@@ -293,7 +346,7 @@ Confirms the order, and returns a Result with Message and OrderResult
     "api_key": "12345",
     "seats": "1,2",
     "ship_now": true,
-    "files": null
+    "delivery_method": "ship"
 }
 ```
 
@@ -501,4 +554,63 @@ Returns an AirbillResult object for the given order.
         }
     ]    
 }
+```
+
+###Method: UploadETickets
+
+######Description
+
+Uploads eTickets to a confirmed order and returns a Result with a Message.
+
+######URI
+
+`POST` `/orders/:confirmation_number/etickets`
+
+######Parameters
+
+|Name|Type|Default|Required|Description|
+|---|---|---|---|---|
+|api_key|guid||Y|Your unique API key.|
+|confirmation_number|string||Y|ScoreBig-issued confirmation number.|
+|section|string||Y|Section for attached eTicket(s).|
+|row|string||Y|Row for attached eTicket(s).|
+|force|bool||N|Indicates whether or not to overwrite existing eTickets.|
+|files|array of UploadETicket(see below)||Y|ETicket(s) to upload to the order.|
+
+
+######Sample Request (upload eTickets method)
+
+`POST` `http://api.developer.scorebig.com/1/orders/961322005/etickets`
+
+`Content-Type: application/json; charset=utf-8`
+
+```javascript
+{
+    "api_key": "12345",
+    "section": "3",
+    "row": "14", 
+    "files": [
+        {
+            "seats": "1",
+            "file_content": <base64-encoded string>
+        },
+        {
+            "seats": "2,3",
+            "file_content": <base64-encoded string>
+        }
+    ]
+}
+```
+
+######Sample Response (upload eTickets method)
+
+```javascript
+{
+    "type": "Result",
+    "count": 1,
+    "results": [
+        "Your eTickets have successfully been submitted for processing."
+    ]
+}
+
 ```
