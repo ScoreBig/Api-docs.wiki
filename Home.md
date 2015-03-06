@@ -45,10 +45,8 @@ The current version of the ScoreBig API is available at: http://api.scorebig.com
 
 HINT: if you are an affiliate, be sure that you connect directly to our production API.
 
-###Developer Sandbox
-A developer sandbox is also available for brokers developing against our Inventory and Fulfillemnt APIs: http://api.developer.scorebig.com/1
-
-
+###Developer sandbox
+The developer sandbox is currently unavailable.  It will be made available soon at: http://api.developer.scorebig.com/1
 
 #Authentication
 
@@ -59,10 +57,6 @@ The ScoreBig API requires an API key to access which is provided when you sign u
 Clients are allowed 10,000 requests per 24-hour period, with a limit of 10 queries per second. If you exceeded the maximum allowed number of calls, our system will return an HTTP 403 Forbidden response, along with a detailed error message indicating why the request was refused. See the section "API Responses" below for further details.
 
 If your application needs more than the allotted amount of calls, contact us at developer@scorebig.com with a description of the application and an estimate on needed call usage. These default rate limits are subject to change at any time, without notice.
-
-#Maintenance Window
-
-ScoreBig deploys new releases to our production environment every three weeks, on Monday nights starting at 11 pm Pacific Time. You can expect that the API is not available to serve requests during this maintenance window which usually lasts up to an hour from the start of deployment. When the API is down, you will receive an HTTP 503 Service Unavailable response code if you attempt to call the API during this time. Your application should handle this response accordingly.
 
 #API Requests
 
