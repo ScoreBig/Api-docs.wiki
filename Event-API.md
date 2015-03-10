@@ -102,6 +102,7 @@ An array of Event objects.  If your search yields no events, an empty array with
 |end_date|date|||Only include events up to this date and time|
 |deal_rating|int (comma separated)|||Restrict search to certain deal ratings|
 |max_results|int|200||Maximum number of results to return.|
+|Sort|string|||Pass "popular" value to sort returned events by popularity. Records will be sorted by pageViews field.|
 
 ######Sample Request
 
