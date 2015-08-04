@@ -69,6 +69,7 @@ Returns all open orders (by default)
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
 |api_key|guid||Y|Your unique API key.|
+|processor_key|string||N|A secondary identifier.|
 |confirmation_number|string||N|ScoreBig-issued confirmation number.|
 |status|string|open|N|Filter by order status.  Valid values are "open", "closed", "cancelled", "all".|
 |query|string||N|Free-form search string.  Searches event name.|
@@ -81,7 +82,7 @@ Returns all open orders (by default)
 
 ######Sample Request
 
-`GET` `http://api.developer.scorebig.com/1/orders?api_key=12345`
+`GET` `http://api.developer.scorebig.com/1/orders?api_key=12345&processor_key=abcde`
 
 ######Sample Response
 
@@ -140,11 +141,12 @@ Returns single order identified by confirmation_number
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
 |api_key|guid||Y|Your unique API key.|
+|processor_key|string||N|A secondary identifier.|
 |confirmation_number|string||Y|ScoreBig-issued confirmation number.|
 
 ######Sample Request
 
-`GET` `http://api.developer.scorebig.com/1/orders/577693309?api_key=12345`
+`GET` `http://api.developer.scorebig.com/1/orders/577693309?api_key=12345&processor_key=abcde`
 
 ######Sample Response
 
@@ -187,6 +189,7 @@ Confirms the order, and returns a Result with Message and OrderResult
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
 |api_key|guid||Y|Your unique API key.|
+|processor_key|string||N|A secondary identifier.|
 |confirmation_number|string||Y|ScoreBig-issued confirmation number.|
 |email|string|whatever is defined on your Account|N|If provided, an order notification will be sent.|
 |seats|string||Y|Comma-delimited list of seats.|
@@ -214,6 +217,7 @@ Confirms the order, and returns a Result with Message and OrderResult
 ```javascript
 {
     "api_key": "12345",
+    "processor_key": "abcde",
     "seats": "1,2,3",
     "ship_now": true,
     "files": [
@@ -344,6 +348,7 @@ Confirms the order, and returns a Result with Message and OrderResult
 ```javascript
 {
     "api_key": "12345",
+    "processor_key": "abcde",
     "seats": "1,2",
     "ship_now": true,
     "delivery_method": "ship"
@@ -406,6 +411,7 @@ Rejects the order, in case you can't fulfill it.  Returns a Result with message.
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
 |api_key|guid||Y|Your unique API key.|
+|processor_key|string||N|A secondary identifier.|
 |confirmation_number|string||Y|ScoreBig-issued confirmation number.|
 
 ######Sample Request
@@ -445,6 +451,7 @@ Returns the delivery info for the given order
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
 |api_key|guid||Y|Your unique API key.|
+|processor_key|string||N|A secondary identifier.|
 |confirmation_number|string||Y|ScoreBig ID for this order.|
 
 ######Sample Request
@@ -488,6 +495,7 @@ Returns an array of ETicket objects for the given order.
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
 |api_key|guid||Y|Your unique API key.|
+|processor_key|string||N|A secondary identifier.|
 |confirmation_number|string||Y|ScoreBig ID for this order.|
 
 ######Sample Request
@@ -535,6 +543,7 @@ Returns an AirbillResult object for the given order.
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
 |api_key|guid||Y|Your unique API key.|
+|processor_key|string||N|A secondary identifier.|
 |confirmation_number|string||Y|ScoreBig ID for this order.|
 
 ######Sample Request
@@ -571,6 +580,7 @@ Uploads eTickets to a confirmed order and returns a Result with a Message.
 |Name|Type|Default|Required|Description|
 |---|---|---|---|---|
 |api_key|guid||Y|Your unique API key.|
+|processor_key|string||N|A secondary identifier.|
 |confirmation_number|string||Y|ScoreBig-issued confirmation number.|
 |section|string||Y|Section for attached eTicket(s).|
 |row|string||Y|Row for attached eTicket(s).|
