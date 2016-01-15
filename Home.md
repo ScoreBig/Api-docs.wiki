@@ -46,7 +46,7 @@ The current version of the ScoreBig API is available at: http://api.scorebig.com
 HINT: if you are an affiliate, be sure that you connect directly to our production API.
 
 ###Developer sandbox
-The developer sandbox is currently unavailable.  It will be made available soon at: http://api.developer.scorebig.com/1
+The developer sandbox for the ScoreBig API is available at: http://apisandbox.scorebig.com/1
 
 #Authentication
 
