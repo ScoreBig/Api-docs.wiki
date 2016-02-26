@@ -104,7 +104,9 @@ Returns all open orders (by default)
             "quantity": 4,
             "seats": "1-4",
             "price": 77,
-            "status": "open"
+            "status": "open",
+            "detailed_status": "open",
+            "is_processing_eticket": false
         },
         {
             "confirmation_number": "967980844",
@@ -119,7 +121,9 @@ Returns all open orders (by default)
             "quantity": 2,
             "seats": "1-2",
             "price": 97,
-            "status": "open"
+            "status": "open",
+            "detailed_status": "open",
+            "is_processing_eticket": false
         }
     ]
 }
@@ -168,7 +172,9 @@ Returns single order identified by confirmation_number
             "quantity": 4,
             "seats": "1-4",
             "price": 77,
-            "status": "open"
+            "status": "open",
+            "detailed_status": "open",
+            "is_processing_eticket": false
         }
     ]
 }
@@ -255,6 +261,8 @@ Confirms the order, and returns a Result with Message and OrderResult
                     "seats" : "1,2,3",
                     "price" : 97.00,
                     "status" : "closed",
+                    "detailed_status": "confirmed",
+                    "is_processing_eticket": true,
                     "delivery_info" : {
                         "confirmation_number" : "967980844",
                         "delivery_method" : "email",
@@ -325,6 +333,8 @@ Confirms the order, and returns a Result with Message and OrderResult
                     "seats" : "1,2,3",
                     "price" : 97.00,
                     "status" : "closed",
+                    "detailed_status": "confirmed",
+                    "is_processing_eticket": false,
                     "delivery_info" : {
                         "confirmation_number" : "967980844",
                         "delivery_method" : "email",
@@ -377,6 +387,8 @@ Confirms the order, and returns a Result with Message and OrderResult
                     "seats" : "1,2",
                     "price" : 97.00,
                     "status" : "closed",
+                    "detailed_status": "confirmed",
+                    "is_processing_eticket": false,
                     "delivery_info" : {
                         "confirmation_number" : "967980844",
                         "delivery_method" : "ship",
